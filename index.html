@@ -201,13 +201,7 @@ body.em-luta #app{max-width:none;margin:0;gap:0}
 .stick span{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#ffffffe0;box-shadow:0 2px 8px #0008;pointer-events:none}
 .stick small{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:11px;color:#ffffffb8;pointer-events:none}
 .atalhos{display:none}
-.luta-tela.toque .stick{position:absolute;left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:128px;height:128px;transform:scale(var(--escala));transform-origin:bottom left}
-.luta-tela.toque .golpes{position:absolute;right:calc(env(safe-area-inset-right,0px) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:grid;grid-template-columns:58px 58px 74px;grid-template-rows:58px 58px 74px;gap:7px;transform:scale(var(--escala));transform-origin:bottom right}
-.luta-tela.toque .golpes button{width:58px;height:58px;border-radius:50%;align-self:center;justify-self:center}
-.luta-tela.toque .golpes button.kime{width:74px;height:74px}
 .luta-tela.toque .golpes i{display:none}
-.luta-tela.toque .ctrl.canhoto .stick{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);transform-origin:bottom right}
-.luta-tela.toque .ctrl.canhoto .golpes{right:auto;left:calc(env(safe-area-inset-left,0px) + 8px);transform-origin:bottom left;direction:rtl}
 .luta-tela.mouse .ctrl{position:static;pointer-events:auto;width:min(100%,1100px);display:flex;flex-direction:column;gap:8px;opacity:1}
 .luta-tela.mouse .stick{display:none}
 .luta-tela.mouse .golpes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
@@ -216,52 +210,6 @@ body.em-luta #app{max-width:none;margin:0;gap:0}
 .luta-tela.mouse .d-alto{order:6}.luta-tela.mouse .d-baixo{order:7}.luta-tela.mouse .d-esq{order:8}.luta-tela.mouse .golpes .kime{order:9}
 .luta-tela.mouse .atalhos{display:block;margin:0 auto;text-align:center;color:#ffffff99;font-size:12px}
 
-
-/* ===== Mini-game de Kata ===== */
-body.em-kata{padding:0;overflow:hidden;background:#0b0f15}
-body.em-kata #app{max-width:none;margin:0;gap:0}
-.kata-tela{box-sizing:border-box;min-height:100vh;min-height:100dvh;padding:10px;display:flex;flex-direction:column;gap:10px;background:#0b0f15;color:#fff;user-select:none;-webkit-user-select:none}
-.kata-stage{position:relative;flex:1;min-height:300px;width:min(100%,1120px);height:min(65vh,690px);margin:0 auto;overflow:hidden;border:1px solid #ffffff20;border-radius:12px;background:#171a20}
-.kata-stage .c3d{width:100%;height:100%}
-.kata-top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:10px;pointer-events:none}
-.kata-top>*{pointer-events:auto}
-.kata-tag{background:#10151ddd;border:1px solid #ffffff40;border-radius:8px;padding:7px 12px;font:800 15px var(--disp);letter-spacing:.08em}
-.kata-top button{background:#10151ddd;color:#fff;border:1px solid #ffffff55;border-radius:22px;padding:8px 14px;min-height:40px}
-.kata-hud{position:absolute;z-index:2;top:62px;left:50%;transform:translateX(-50%);width:min(88%,520px);text-align:center;pointer-events:none;text-shadow:0 2px 8px #000}
-.kata-hud strong{display:block;font:800 clamp(23px,4vw,34px)/1.05 var(--disp);letter-spacing:.04em}
-.kata-hud span{display:block;margin-top:5px;font-size:13px;color:#ffffffdf}
-.kata-panel{width:min(100%,1120px);margin:0 auto;background:#141b25;border:1px solid #ffffff20;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.kata-resumo{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.kata-resumo strong{font:800 21px/1.1 var(--disp)}
-.kata-resumo p{margin:4px 0 0;color:#b9c4d2;font-size:12px}
-.kata-contador{flex:none;text-align:center;border:1px solid #ffffff35;border-radius:9px;padding:7px 10px;min-width:62px;font:800 20px var(--disp)}
-.kata-progresso{height:7px;background:#303b49;border-radius:8px;overflow:hidden}
-.kata-progresso i{display:block;height:100%;width:0;background:#e3b54b;transition:width .2s ease}
-.kata-status{min-height:18px;color:#f3d88f;font-size:12px;text-align:center}
-.kata-mapa{position:absolute;z-index:2;left:12px;bottom:12px;width:154px;height:112px;border:1px solid #ffffff35;border-radius:10px;background:#0b111bd9;box-shadow:0 4px 18px #0005;pointer-events:none}
-.kata-acoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.kata-acoes button,.kata-util button{min-height:48px;padding:7px 8px;border-radius:9px;background:#243244;color:#fff;border:1px solid #ffffff40;font:800 14px var(--disp);touch-action:manipulation}
-.kata-acoes button:active,.kata-util button:active{transform:scale(.97);background:#3b526c}
-.kata-acoes button:disabled{opacity:.4;filter:grayscale(1)}
-.kata-util{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.kata-util button{min-height:40px;background:#202b39;font:700 13px var(--txt)}
-.kata-util .destaque{background:#a52a36;border-color:#e36b74}
-.kata-final{padding:8px 10px;border-radius:8px;background:#202d24;border:1px solid #477a55;text-align:center;color:#dff5e4;font-weight:700}
-.kata-final[hidden]{display:none}
-@media(max-width:760px){
-  .kata-tela.toque{position:fixed;inset:0;min-height:0;padding:0;display:block}
-  .kata-stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0}
-  .kata-top{padding:calc(env(safe-area-inset-top,0px) + 8px) calc(env(safe-area-inset-right,0px) + 8px) 8px calc(env(safe-area-inset-left,0px) + 8px)}
-  .kata-hud{top:calc(env(safe-area-inset-top,0px) + 62px);width:min(88%,440px)}
-  .kata-panel{position:absolute;z-index:4;left:calc(env(safe-area-inset-left,0px) + 7px);right:calc(env(safe-area-inset-right,0px) + 7px);bottom:calc(env(safe-area-inset-bottom,0px) + 7px);width:auto;max-height:48vh;overflow-y:auto;padding:9px;background:#101720eF;backdrop-filter:blur(8px);border-radius:12px;gap:7px}
-  .kata-resumo strong{font-size:18px}.kata-resumo p{font-size:11px}
-  .kata-mapa{top:calc(env(safe-area-inset-top,0px) + 128px);bottom:auto;left:8px;width:112px;height:82px;opacity:.92}
-  .kata-acoes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .kata-acoes button{min-height:42px;font-size:13px}
-  .kata-util button{min-height:36px;padding:6px 10px}
-  .kata-status{font-size:11px}
-}
-@media(max-width:420px){.kata-panel{max-height:52vh}.kata-contador{min-width:52px;padding:5px 7px}.kata-acoes button{min-height:39px;font-size:12px}.kata-mapa{width:98px;height:72px}}
 
 /* ===== Pausa ===== */
 .pause-layer{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(7,10,16,.8);backdrop-filter:blur(4px);padding:14px}
@@ -302,10 +250,6 @@ body.em-kata #app{max-width:none;margin:0;gap:0}
   .tv-cartoes i{width:18px;height:12px;font-size:8px}.tv-rotulo{font-size:8px;padding:1px 4px}
   .topo{gap:4px}
   .banner b{font-size:26px}
-  .luta-tela.toque .stick{width:112px;height:112px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
-  .luta-tela.toque .golpes{grid-template-columns:50px 50px 62px;grid-template-rows:50px 50px 62px;gap:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
-  .luta-tela.toque .golpes button{width:50px;height:50px}
-  .luta-tela.toque .golpes button.kime{width:62px;height:62px}
   .ctrl button b{font-size:12px}.ctrl button small{font-size:9px}.ctrl .kime b{font-size:19px}
   .pause-card{width:min(100%,480px);gap:6px;padding:12px}
   .pause-card h2{font-size:24px}.pause-card button{min-height:36px;padding:6px 8px}
@@ -325,21 +269,10 @@ body.em-kata #app{max-width:none;margin:0;gap:0}
 .luta-tela.toque .stick::before{
   content:"";position:absolute;inset:10px;border:1px dashed #ffffff38;border-radius:50%;pointer-events:none;
 }
-.luta-tela.toque .stick span{
-  width:54px;height:54px;margin:-27px 0 0 -27px;
-  background:radial-gradient(circle at 32% 25%,#fff 0,#e8f0ff 42%,#aabbd5 100%);
-  border:2px solid #ffffffd9;box-shadow:0 5px 14px #000b,inset 0 -3px 5px #62738d66;
-}
 .luta-tela.toque .stick small{
   bottom:8px;padding:2px 8px;margin:auto;width:max-content;
   left:50%;right:auto;transform:translateX(-50%);border-radius:99px;
   background:#080d16bd;color:#fff;font:800 10px var(--disp);letter-spacing:.12em;text-transform:uppercase;
-}
-.luta-tela.toque .golpes{
-  --bt:clamp(54px,14.8vw,64px);--bt-big:calc(var(--bt)*1.25);
-  grid-template-columns:var(--bt) var(--bt) var(--bt-big);
-  grid-template-rows:var(--bt) var(--bt) var(--bt-big);
-  gap:clamp(6px,1.6vw,9px);
 }
 .luta-tela.toque .golpes button{
   --acento:#e7b74c;
@@ -371,7 +304,7 @@ body.em-kata #app{max-width:none;margin:0;gap:0}
 .luta-tela.toque .golpes button.g-barai{--acento:#b99bff;}
 .luta-tela.toque .golpes button.def{--acento:#78baff;background:radial-gradient(circle at 35% 22%,#315b88,#10223a 72%);}
 .luta-tela.toque .golpes button.kime{
-  --acento:#ff6570;width:var(--bt-big);height:var(--bt-big);
+  --acento:#ff6570;
   border:3px solid #fff1f1;
   background:radial-gradient(circle at 34% 23%,#ff6672 0,#d51f35 48%,#720d1d 100%);
   box-shadow:0 0 0 3px #e7314b50,0 7px 20px #000c,inset 0 2px 4px #ffffff55,inset 0 -8px 12px #480813;
@@ -394,7 +327,6 @@ body.em-kata #app{max-width:none;margin:0;gap:0}
 @media (orientation:landscape) and (max-height:500px){
   .luta-tela.toque .golpes{--bt:clamp(48px,7.1vw,60px);--bt-big:calc(var(--bt)*1.22);gap:6px;}
   .luta-tela.toque .golpes button small{font-size:8px;margin-top:3px;}
-  .luta-tela.toque .stick span{width:48px;height:48px;margin:-24px 0 0 -24px;}
 }
 @media (prefers-reduced-motion:reduce){
   .luta-tela.toque .golpes button{transition:none;}
@@ -427,31 +359,9 @@ body.em-luta,body.em-kata{touch-action:pan-x pan-y}
 .luta-tela.toque .topo-btn{top:calc(env(safe-area-inset-top,0px) + 5px);height:38px;min-width:42px;padding:0 10px;z-index:7}
 .luta-tela.toque .topo-btn.esq{left:calc(env(safe-area-inset-left,0px) + 6px)}
 .luta-tela.toque .topo-btn.dir{right:calc(env(safe-area-inset-right,0px) + 6px);left:auto}
-.luta-tela.toque .stick{left:calc(env(safe-area-inset-left,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:clamp(108px,30vw,124px);height:clamp(108px,30vw,124px)}
-.luta-tela.toque .stick span{width:46px;height:46px;margin:-23px 0 0 -23px}
-.luta-tela.toque .golpes{--bt:clamp(48px,13.7vw,57px);--btk:calc(var(--bt) + 11px);right:calc(env(safe-area-inset-right,0px) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 9px);grid-template-columns:var(--bt) var(--bt) var(--btk);grid-template-rows:var(--bt) var(--bt) var(--btk);gap:clamp(4px,1.2vw,7px)}
-.luta-tela.toque .golpes button{width:var(--bt);height:var(--bt);min-height:var(--bt);border-radius:50%}
-.luta-tela.toque .golpes button.kime{width:var(--btk);height:var(--btk);min-height:var(--btk)}
 .luta-tela.toque .golpes button b{font-size:clamp(11px,3.1vw,13px)}
 .luta-tela.toque .golpes button small{font-size:9px}
-.luta-tela.toque .ctrl.canhoto .stick{right:calc(env(safe-area-inset-right,0px) + 10px);left:auto}
-.luta-tela.toque .ctrl.canhoto .golpes{left:calc(env(safe-area-inset-left,0px) + 8px);right:auto}
-.kata-ref{font-size:11px;line-height:1.35;color:#c5d0dd}
 @media (max-width:360px){.luta-tela.toque .tv-barra{height:33px;grid-template-columns:9px minmax(0,1fr) 20px 35px 20px minmax(0,1fr) 9px}.luta-tela.toque .tv-pts{font-size:21px}.luta-tela.toque .tv-tempo{font-size:16px}.luta-tela.toque .topo-btn{min-width:38px;padding:0 8px}}
-@media (max-width:700px){
-  .kata-tela{padding:6px;gap:6px}
-  .kata-stage{height:52dvh;min-height:260px;width:100%;border-radius:9px}
-  .kata-panel{padding:9px;gap:7px;border-radius:9px;max-height:44dvh;overflow-y:auto;overscroll-behavior:contain}
-  .kata-resumo strong{font-size:18px}
-  .kata-acoes{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-  .kata-acoes button{min-height:44px;padding:5px 3px;font-size:12px}
-  .kata-util{gap:6px}
-  .kata-util button{flex:1 1 30%;min-width:0;min-height:42px;padding:6px 5px;font-size:12px}
-  .kata-mapa{width:116px;height:84px;left:7px;bottom:7px}
-  .kata-hud{bottom:12px}
-  .kata-hud strong{font-size:clamp(21px,6vw,29px)}
-  .kata-hud span{font-size:11px}
-}
 @media (orientation:landscape) and (max-height:600px){
   .luta-tela.toque .tv-cat,.luta-tela.toque .tv-baixo{display:none}
   .luta-tela.toque .tv-barra{height:31px}
@@ -460,20 +370,8 @@ body.em-luta,body.em-kata{touch-action:pan-x pan-y}
   .luta-tela.toque .banner{margin-top:1px}
   .luta-tela.toque .banner b{font-size:20px}
   .luta-tela.toque .topo-btn{height:34px;min-width:38px}
-  .luta-tela.toque .stick{width:96px;height:96px;bottom:calc(env(safe-area-inset-bottom,0px) + 7px)}
-  .luta-tela.toque .stick span{width:38px;height:38px;margin:-19px 0 0 -19px}
   .luta-tela.toque .golpes{--bt:clamp(43px,10vh,50px);--btk:calc(var(--bt) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 6px);gap:4px}
-  .luta-tela.toque .golpes button{width:var(--bt);height:var(--bt);min-height:var(--bt)}
-  .luta-tela.toque .golpes button.kime{width:var(--btk);height:var(--btk);min-height:var(--btk)}
-  .kata-tela{flex-direction:row;padding:5px;gap:7px;min-height:100dvh}
-  .kata-stage{width:57%;height:calc(100dvh - 10px);min-height:0;flex:none}
-  .kata-panel{width:43%;max-height:calc(100dvh - 10px);overflow-y:auto;padding:8px;gap:6px}
-  .kata-acoes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-  .kata-acoes button{min-height:38px;font-size:11px}
-  .kata-util button{min-height:34px;font-size:11px}
-  .kata-resumo strong{font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){.kata-progresso i,.kata-acoes button{transition:none}}
 </style>
 
 <style id="dojo-estilo-game">
@@ -498,7 +396,133 @@ body:not(.em-luta):not(.em-kata) .edicao-regra b{padding:5px 8px;border-radius:5
  body:not(.em-luta):not(.em-kata) .heroi h1{left:12px;bottom:10px}
 }
 </style>
-</head><body>
+<style id="dojo-kata-controles">
+/* ===== Modo Kata ===== */
+body.em-kata{padding:0;overflow:hidden;background:#0b0f15}
+body.em-kata #app{max-width:none;margin:0;gap:0}
+.kt{position:fixed;inset:0;height:100dvh;background:#0b0f15;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.kt button{color:#fff;font-family:var(--txt);touch-action:manipulation}
+.kt-palco{position:relative;min-width:0;min-height:0;overflow:hidden}
+.kt-palco::after,.luta-tela .arena::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 105% 85% at 50% 52%,transparent 56%,#0307104d 82%,#02050c99 100%)}
+.kt-redondo{width:44px;height:44px;border-radius:14px;padding:0;background:#0b111ccc;border:1px solid #ffffff55;font-weight:800;flex:none}
+.kt.menu{display:flex;flex-direction:column}
+.kt.menu .kt-palco{flex:0 0 33%}
+.kt-redondo.sair{position:absolute;z-index:3;right:calc(env(safe-area-inset-right,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 10px)}
+.kt-selo{position:absolute;z-index:3;left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 16px);padding:5px 12px;border-radius:6px;background:linear-gradient(90deg,#c9202f,#7d1022);font:800 16px var(--disp);letter-spacing:.14em}
+.kt-painel{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(12px,env(safe-area-inset-left,0px));background:linear-gradient(#172233,#0c121c);border-top:2px solid #e3b54b}
+.kt-estilos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;flex:none}
+.kt-estilos button{min-height:46px;padding:4px 2px;border-radius:10px;background:#202d40;border:1px solid #ffffff2e;font:800 15px/1.05 var(--disp);letter-spacing:.02em}
+.kt-estilos button small{display:block;font:600 9px var(--txt);color:#ffd986;margin-top:2px}
+.kt-estilos button.sel{background:linear-gradient(135deg,#e2394c,#9b1228);border-color:#ff949c}
+.kt-estilos button.sel small{color:#fff}
+.kt-lista{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px;touch-action:pan-y}
+.kt-lista>*{flex:none}
+.kt-sub{margin:0;font-size:12px;color:#b9c7da}
+.kt-aviso{margin:2px 0 0;font-size:11px;line-height:1.35;color:#8e9db2}
+.kt-item{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:9px 12px;border-radius:12px;background:#1a2637;border:1px solid #ffffff26}
+.kt-item span{display:flex;flex-direction:column;min-width:0}
+.kt-item b{font:800 20px/1.1 var(--disp);letter-spacing:.02em}
+.kt-item small{font-weight:500;font-size:12px;color:#b4c2d6;line-height:1.3}
+.kt-item .kt-meta i{font-style:normal;color:#ffd35c;letter-spacing:.06em}
+.kt-item em{flex:none;font:800 22px/1 var(--disp);font-style:normal;text-align:center;color:#ffd986;min-width:48px}
+.kt-item em small{display:block;font:600 9px var(--txt);color:#8e9db2;margin-top:3px}
+.kt-item.sel{border:2px solid #ffd35c;background:linear-gradient(135deg,#2d3c55,#1b2739);box-shadow:0 0 18px #ffd35c26}
+.kt-rodape{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;flex:none}
+.kt-rodape button{min-height:52px;border-radius:14px;background:#263449;border:1px solid #ffffff3d;font:800 17px var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.kt-rodape button.destaque{background:linear-gradient(135deg,#f04458,#a40f28);border-color:#ff97a0;font-size:20px;box-shadow:0 6px 18px #d4223c55}
+/* execução */
+.kt.exec{touch-action:none;cursor:pointer}
+.kt.exec .kt-palco{position:absolute;inset:0}
+.kt-topo{position:absolute;z-index:4;left:calc(env(safe-area-inset-left,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;gap:8px;align-items:center}
+.kt-titulo{flex:1;min-width:0;height:44px;padding:5px 12px;border-radius:14px;background:#0b111ccc;border:1px solid #ffffff30;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.kt-titulo b{font:800 17px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt-barra{height:5px;border-radius:4px;background:#ffffff26;overflow:hidden}
+.kt-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb32e,#ffe27a)}
+.kt-placar{flex:none;min-width:62px;height:44px;border-radius:14px;background:#0b111ccc;border:1px solid #ffffff30;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.kt-placar b{font:800 20px/1 var(--disp)}.kt-placar small{font-size:10px;color:#b4c2d6}
+.kt-nome{position:absolute;z-index:3;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 62px);text-align:center;pointer-events:none;text-shadow:0 2px 10px #000,0 0 3px #000;padding:0 12px}
+.kt-nome b{display:block;font:800 clamp(24px,7vw,36px)/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.kt-nome span{font-size:12px;color:#ffffffe0}
+.kt-juizo{position:absolute;z-index:3;left:0;right:0;top:21%;text-align:center;pointer-events:none;opacity:0;text-shadow:0 3px 12px #000,0 0 3px #000}
+.kt-juizo b{display:block;font:italic 800 clamp(34px,11vw,56px)/1 var(--disp);letter-spacing:.05em}
+.kt-juizo span{font-size:12px;font-weight:700}
+.kt-juizo.vai{animation:ktjuizo .72s ease-out forwards}
+@keyframes ktjuizo{0%{opacity:0;transform:scale(1.45)}16%{opacity:1;transform:scale(1)}74%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.kt-kimebox{position:absolute;z-index:3;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);width:224px;height:224px;transform:translateX(-50%);pointer-events:none}
+.kt-kimebox canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px #000a)}
+.kt-kimebox button{position:absolute;left:50%;top:50%;width:108px;height:108px;margin:-54px 0 0 -54px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle at 35% 25%,#ff7480,#d51f35 50%,#6e0c1b);border:3px solid #fff;box-shadow:0 0 0 5px #e7314b45,0 10px 26px #000c,inset 0 -9px 14px #45060f;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.kt-kimebox button b{font:900 30px/1 var(--disp);letter-spacing:.08em}.kt-kimebox button small{font-size:10px;font-weight:700;opacity:.85}
+.kt-kimebox button.on{transform:scale(.91);filter:brightness(1.35)}
+.kt-dica{position:absolute;z-index:3;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 232px);transform:translateX(-50%);padding:5px 12px;border-radius:20px;background:#0b111ccc;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.kt-dica.some{opacity:0}
+.kt-dica.fixa{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+.kt .pause-card button{color:var(--ink)}
+.kt .pause-card button.pri{color:#fff}
+.kt.exec .pause-layer{cursor:default;touch-action:pan-y}
+.kt-fim{background:#070a108c;animation:ktsurge .35s ease-out}
+@keyframes ktsurge{from{opacity:0}}
+.kt-final{font:800 72px/.95 var(--disp);color:var(--ouro)}
+.kt-juizes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.kt-juizes span{padding:6px 0;border-radius:6px;border:1px solid var(--lin);font:800 15px var(--disp)}
+.kt-juizes span.fora{opacity:.4;text-decoration:line-through}
+.kt-conta{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#101826;border-radius:8px;padding:8px 4px}
+.kt-conta b{display:block;font:800 24px/1 var(--disp)}.kt-conta small{font-size:10px;color:#c8d3e2}
+.kt-erro{margin:20px;color:var(--ink)}
+@media (orientation:landscape){
+  .kt.menu{flex-direction:row}
+  .kt.menu .kt-palco{flex:0 0 42%}
+  .kt-painel{border-top:0;border-left:2px solid #e3b54b;padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+  .kt.menu .kt-redondo.sair{right:auto;left:calc(env(safe-area-inset-left,0px) + 10px)}
+  .kt.menu .kt-selo{left:calc(env(safe-area-inset-left,0px) + 64px)}
+  .kt-kimebox{left:auto;right:calc(env(safe-area-inset-right,0px) + 10px);transform:none}
+  .kt.canhoto .kt-kimebox{right:auto;left:calc(env(safe-area-inset-left,0px) + 10px)}
+  .kt-juizo{top:30%}
+  .kt-dica{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .kt-painel{gap:6px;padding-block:6px}
+  .kt-estilos button{min-height:38px}
+  .kt-rodape button{min-height:42px}
+  .kt-kimebox{width:196px;height:196px;bottom:0}
+  .kt-kimebox button{width:94px;height:94px;margin:-47px 0 0 -47px}
+  .kt-nome{top:calc(env(safe-area-inset-top,0px) + 56px)}
+  .kt-nome b{font-size:24px}
+  .kt-final{font-size:46px}
+  .kt .pause-card h2{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){.kt-juizo.vai{animation-name:ktsome}.kt-fim{animation:none}}
+@keyframes ktsome{0%,80%{opacity:1}100%{opacity:0}}
+
+/* ===== Kumite no celular: golpes em arco ao redor do KIME e defesas acima do controle ===== */
+.luta-tela.toque .stick{position:absolute;left:calc(env(safe-area-inset-left,0px) + 12px);right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:calc(122px*var(--escala));height:calc(122px*var(--escala))}
+.luta-tela.toque .stick span{width:calc(52px*var(--escala));height:calc(52px*var(--escala));margin:calc(-26px*var(--escala)) 0 0 calc(-26px*var(--escala))}
+.luta-tela.toque .golpes{position:absolute;inset:0;display:block;pointer-events:none}
+.luta-tela.toque .golpes button{position:absolute;width:calc(var(--d)*var(--escala)*1px);height:calc(var(--d)*var(--escala)*1px);min-height:0;right:calc(env(safe-area-inset-right,0px) + (var(--x) - var(--d)/2)*var(--escala)*1px);left:auto;bottom:calc(env(safe-area-inset-bottom,0px) + (var(--y) - var(--d)/2)*var(--escala)*1px)}
+.luta-tela.toque .golpes button::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.luta-tela.toque .golpes button.kime{--x:56;--y:62;--d:90}
+.luta-tela.toque .golpes button.g-gyaku{--x:147;--y:48;--d:68}
+.luta-tela.toque .golpes button.g-kizami{--x:130;--y:128;--d:66}
+.luta-tela.toque .golpes button.g-mae{--x:50;--y:156;--d:66}
+.luta-tela.toque .golpes button.g-mawashi{--x:110;--y:209;--d:60}
+.luta-tela.toque .golpes button.g-barai{--x:43;--y:236;--d:56}
+.luta-tela.toque .golpes button.d-esq{--x:213;--y:98;--d:54}
+.luta-tela.toque .golpes button.d-alto,.luta-tela.toque .golpes button.d-baixo{right:auto;left:calc(env(safe-area-inset-left,0px) + (var(--x) - var(--d)/2)*var(--escala)*1px);border-radius:20px}
+.luta-tela.toque .golpes button.d-alto{--x:48;--y:204;--d:66}
+.luta-tela.toque .golpes button.d-baixo{--x:134;--y:174;--d:60}
+.luta-tela.toque .golpes button.d-alto::before,.luta-tela.toque .golpes button.d-baixo::before{border-radius:15px}
+.luta-tela.toque .golpes button b{font-size:calc(13px*var(--escala))}
+.luta-tela.toque .golpes button small{font-size:calc(9px*var(--escala))}
+.luta-tela.toque .golpes button.g-mawashi b{font-size:calc(11.5px*var(--escala))}
+.luta-tela.toque .golpes button.g-barai b,.luta-tela.toque .golpes button.d-esq b{font-size:calc(12px*var(--escala))}
+.luta-tela.toque .golpes button.kime b{font-size:calc(27px*var(--escala))}
+/* canhoto: espelha tudo */
+.luta-tela.toque .ctrl.canhoto .stick{left:auto;right:calc(env(safe-area-inset-right,0px) + 12px)}
+.luta-tela.toque .ctrl.canhoto .golpes{direction:ltr;left:0;right:0}
+.luta-tela.toque .ctrl.canhoto .golpes button{right:auto;left:calc(env(safe-area-inset-left,0px) + (var(--x) - var(--d)/2)*var(--escala)*1px)}
+.luta-tela.toque .ctrl.canhoto .golpes button.d-alto,.luta-tela.toque .ctrl.canhoto .golpes button.d-baixo{left:auto;right:calc(env(safe-area-inset-right,0px) + (var(--x) - var(--d)/2)*var(--escala)*1px)}
+</style>
+</head>
+<body>
 
 <div id="app"></div>
 <script>
@@ -1336,8 +1360,8 @@ const PANO = 0, PELE_M = 1, COURO = 2, PISO = 3, LUZ = 4, CABELO_M = 5, FOSCO = 
 /* ---------- construtor de malhas (posição, normal, cor, material) ---------- */
 function Malha(max, maxI) {
   const P = 10, v = new Float32Array(max * P), ix = new Uint16Array(maxI || max * 6);
-  const M = {v, ix, n:0, ni:0, detalhe:1,
-    limpar() { M.n = 0; M.ni = 0; },
+  const M = {v, ix, n:0, ni:0, detalhe:1, contornos:[],
+    limpar() { M.n = 0; M.ni = 0; M.contornos.length = 0; },
     vert(p, nx, ny, nz, c, m) { const o = M.n * P; v[o]=p[0]; v[o+1]=p[1]; v[o+2]=p[2]; v[o+3]=nx; v[o+4]=ny; v[o+5]=nz; v[o+6]=c[0]; v[o+7]=c[1]; v[o+8]=c[2]; v[o+9]=m; return M.n++; },
     tri(a, b, c) { ix[M.ni++] = a; ix[M.ni++] = b; ix[M.ni++] = c; },
     /* normais suaves calculadas pelas faces da peça */
@@ -1461,6 +1485,9 @@ function criarRender(canvas) {
     } else if (vm > 2.5 && vm < 3.5) {
       for (int i = 0; i < 3; i++) sombra *= 1.0 - blobs[i].z * (1.0 - smoothstep(10.0, 62.0, length(vp3.xz - blobs[i].xy)));
     }
+    if (usaSombra > 0.5 && vm > 2.5 && vm < 3.5) {
+      for (int i = 0; i < 3; i++) sombra *= 1.0 - blobs[i].z * 0.45 * (1.0 - smoothstep(6.0, 48.0, length(vp3.xz - blobs[i].xy)));
+    }
     /* refletor sobre o tatame: o centro da luta é claro, o ginásio fica na penumbra */
     float r = length(vp3.xz - foco * 0.5);
     float facho = mix(clima.y, clima.z, smoothstep(380.0, 1100.0, r));
@@ -1468,10 +1495,16 @@ function criarRender(canvas) {
     vec3 amb = mix(chao, ceu, N.y*0.5+0.5) * clima.x;
     vec3 quente = vec3(1.0, 0.93, 0.82) * 0.82 * dif * sombra;
     vec3 frio = vec3(0.30, 0.45, 0.85) * 0.28 * max(dot(N, vec3(-0.62, 0.25, -0.74)), 0.0);
+    if (vm < 2.5) amb *= 0.8 + 0.2 * smoothstep(0.0, 75.0, vp3.y);
     vec3 c = base * (amb + quente + frio) * facho;
+    /* reflexo do refletor no tatame */
+    if (vm > 2.5 && vm < 3.5) c += vec3(0.62, 0.72, 0.95) * pow(max(dot(reflect(-O, N), normalize(vec3(-0.15, 0.55, -0.82))), 0.0), 10.0) * 0.16 * facho;
     vec3 H = normalize(L + O); c += vec3(1.0,0.95,0.86) * pow(max(dot(N, H), 0.0), dureza) * brilho * sombra * facho;
     float borda = pow(1.0 - max(dot(N, O), 0.0), 3.0); c += vec3(0.55, 0.68, 1.0) * borda * contorno * clima.w * (0.45 + 0.55 * max(N.y + 0.4, 0.0));
     c = c / (1.0 + max(c - 0.82, 0.0) * 0.9);
+    /* acabamento de cor: um pouco mais de saturação e contraste */
+    c = mix(vec3(dot(c, vec3(0.299, 0.587, 0.114))), c, 1.12);
+    c = clamp(mix(c, c * c * (3.0 - 2.0 * c), 0.2), 0.0, 1.0);
     c = mix(c, fundo, smoothstep(neblina.x, neblina.y, length(vp3 - olho)));
     gl_FragColor = vec4(c, alfa);
   }`;
@@ -1484,6 +1517,8 @@ function criarRender(canvas) {
   #endif
   void main(){ vec4 e = fract(gl_FragCoord.z * vec4(1.0,255.0,65025.0,16581375.0)); e -= e.yzww * vec4(1.0/255.0,1.0/255.0,1.0/255.0,0.0); gl_FragColor = e; }`;
 
+  const vsContorno = 'attribute vec3 p; attribute vec3 n; uniform mat4 vp; uniform float esp; void main(){ vec3 d = length(n) > 0.0001 ? normalize(n) : vec3(0.0); gl_Position = vp * vec4(p + d * esp, 1.0); }';
+  const fsContorno = 'precision mediump float; void main(){ gl_FragColor = vec4(0.045, 0.04, 0.065, 1.0); }';
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   function programa(a, b, nomes, atributos) {
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, a)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, b));
@@ -1495,9 +1530,9 @@ function criarRender(canvas) {
   const vsPlaca = 'attribute vec3 p; attribute vec2 uv; uniform mat4 vp; varying vec2 vuv; varying vec3 vp3; void main(){ vuv = uv; vp3 = p; gl_Position = vp * vec4(p, 1.0); }';
   const fsPlaca = `precision mediump float; varying vec2 vuv; varying vec3 vp3; uniform sampler2D img; uniform vec3 olho, fundo; uniform vec2 neblina; uniform float k;
   void main(){ vec4 t = texture2D(img, vuv); if (t.a < 0.5) discard; gl_FragColor = vec4(mix(t.rgb * k, fundo, smoothstep(neblina.x, neblina.y, length(vp3 - olho))), 1.0); }`;
-  const LADO_SOMBRA = 1024;
+  const LADO_SOMBRA = Math.min(matchMedia('(pointer: coarse)').matches ? 1536 : 2048, gl.getParameter(gl.MAX_TEXTURE_SIZE));
   const dinamica = Malha(30000, 150000);
-  let cena, prof, placa, fbo, textura, estaticas = [], placas = [], bufDin, texturas = new Map(), tema = null, aniso = null;
+  let cena, prof, placa, traco, fbo, textura, estaticas = [], placas = [], bufDin, texturas = new Map(), tema = null, aniso = null;
   const enviar = (malha, uso, b) => {
     b = b || {v:gl.createBuffer(), i:gl.createBuffer()};
     gl.bindBuffer(gl.ARRAY_BUFFER, b.v); gl.bufferData(gl.ARRAY_BUFFER, malha.v.subarray(0, malha.n * 10), uso);
@@ -1507,6 +1542,7 @@ function criarRender(canvas) {
   function iniciar() {
     cena = programa(vsCena, fsCena, ['vp','luz','desl','mapa','usaSombra','texel','alfa','olho','fundo','foco','blobs','neblina','clima']);
     prof = programa(vsSombra, fsSombra, ['vp','desl']);
+    traco = programa(vsContorno, fsContorno, ['vp','esp'], ['p','n']);
     placa = programa(vsPlaca, fsPlaca, ['vp','img','olho','fundo','neblina','k'], ['p','uv']);
     aniso = gl.getExtension('EXT_texture_filter_anisotropic') || gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
     texturas = new Map(); estaticas = []; placas = [];
@@ -1588,6 +1624,12 @@ function criarRender(canvas) {
         gl.uniform3f(U.desl, 0, b.tipo === 'torcida' ? Math.max(0, Math.sin(t * 9 + b.fase)) * (c.festa || 0) * 15 : 0, 0);
         usar(b); gl.drawElements(gl.TRIANGLES, b.q, gl.UNSIGNED_SHORT, 0);
       }
+      if (!R.leve && dinamica.contornos.length) {
+        gl.useProgram(traco.p); gl.uniformMatrix4fv(traco.U.vp, false, R.vp); gl.uniform1f(traco.U.esp, .72);
+        usar(bufDin); gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT);
+        for (const [a, b] of dinamica.contornos) gl.drawElements(gl.TRIANGLES, b - a, gl.UNSIGNED_SHORT, a * 2);
+        gl.disable(gl.CULL_FACE);
+      }
       /* placas com textura */
       gl.useProgram(placa.p); const P = placa.U;
       gl.uniformMatrix4fv(P.vp, false, R.vp); gl.uniform1i(P.img, 0); gl.uniform3fv(P.olho, c.olho); gl.uniform3fv(P.fundo, f); gl.uniform2f(P.neblina, neblina[0], neblina[1]);
@@ -1659,6 +1701,7 @@ function desenharAtleta(M, p, x, z, ang, est, extra) {
   const resp = 1 + Math.sin(t * (extra.cansado ? 9 : 4)) * (extra.cansado ? .035 : .012);
   const sombraGi = tom(est.gi, terno ? .72 : .86);
 
+  const inicioContorno = M.ni;
   /* pernas: calça larga do karategi (a social do árbitro é mais justa) */
   const pes = [];
   for (const i of [1, -1]) {
@@ -1761,6 +1804,7 @@ function desenharAtleta(M, p, x, z, ang, est, extra) {
   }});
   if (corte === 2) M.bola(C(0, 9.4, -9), [4.9, 4.7, 4.9], cab, CABELO_M, [dt, cima, fr], {lados:10, aneis:7});
   if (corte === 3) { const b = Math.sin(t * 7) * 3; M.tubo([{p:C(0,7,-9.6), rx:3.5, rz:3.5, u:dt}, {p:C(b*.4,1.6,-14.8), rx:4, rz:3.3, u:dt}, {p:C(b,-8,-15.6), rx:3, rz:2.4, u:dt}, {p:C(b*1.3,-15,-14), rx:1.1, rz:.9, u:dt}], cab, CABELO_M, {lados:8}); }
+  M.contornos.push([inicioContorno, M.ni]); /* o rosto fica sem contorno, para não borrar os traços */
   for (const i of [1, -1]) {
     /* orelha com concha interna, para não parecer apenas uma esfera lateral */
     M.bola(C(9.8 * i, -.5, -.9), [1.65, 3.2, 2.2], est.pele, PELE_M, [dt, cima, fr], {lados:10, aneis:7});
@@ -2473,7 +2517,7 @@ function backupHtml() {
 
 /* ===== Preferências ===== */
 let somLigado = ler('dojo-som', '1') !== '0', audioCtx = null;
-let leve = ler('dojo-graficos', 'alto') === 'leve';
+let leve = ler('dojo-graficos-v2', 'alto') === 'leve';
 let cenarioAtual = Math.abs(Math.trunc(+ler('dojo-cenario-v4', '0') || 0)) % CENARIOS.length;
 const CAMERAS = [['tv','TV'], ['luta','Luta'], ['arena','Geral'], ['ombro','Atrás']];
 let camSel = Math.abs(Math.trunc(+ler('dojo-camera-v4', '0') || 0)) % CAMERAS.length;
@@ -2487,7 +2531,7 @@ function tocarSom(tipo) {
     const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
     if (!audioCtx) audioCtx = new Ctx();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    const sons = {ponto:[[660,.09],[880,.14],[1046,.16]], parada:[[440,.07]], defesa:[[260,.06],[195,.08]], golpe:[[330,.035]], impacto:[[155,.065],[95,.10],[210,.045]], queda:[[190,.10],[82,.16],[55,.12]], entrada:[[392,.10],[523,.10],[659,.13],[784,.18]], fim:[[520,.12],[390,.18]], clique:[[520,.035]]};
+    const sons = {kime:[[210,.07],[110,.09]], kimeP:[[240,.06],[120,.08],[880,.12]], erro:[[150,.12],[110,.14]], kiai:[[300,.12],[260,.16],[180,.2]], ponto:[[660,.09],[880,.14],[1046,.16]], parada:[[440,.07]], defesa:[[260,.06],[195,.08]], golpe:[[330,.035]], impacto:[[155,.065],[95,.10],[210,.045]], queda:[[190,.10],[82,.16],[55,.12]], entrada:[[392,.10],[523,.10],[659,.13],[784,.18]], fim:[[520,.12],[390,.18]], clique:[[520,.035]]};
     const seq = sons[tipo] || sons.clique, agora = audioCtx.currentTime, grave = tipo === 'impacto' || tipo === 'queda';
     seq.forEach(([freq, dur], i) => {
       const osc = audioCtx.createOscillator(), ganho = audioCtx.createGain(), inicio = agora + i * .085;
@@ -2511,11 +2555,12 @@ function render3d(cenario) {
   return R3;
 }
 const temaAtual = () => CENARIOS[cenarioMontado] || CENARIOS[0];
+let reduzida = false;
 /* o canvas ocupa exatamente a caixa em que está */
 function ajustar(c) {
   const pai = c.parentNode, w = Math.max(1, pai ? pai.clientWidth : 360), h = Math.max(1, pai ? pai.clientHeight : 240);
   const mobile = (typeof modoToque === 'function' && modoToque()) || w <= 760;
-  const limitePixel = leve ? 1 : mobile ? 1.2 : 1.75;
+  const limitePixel = leve ? 1 : reduzida ? 1.25 : mobile ? 1.75 : 2;
   const d = Math.min(limitePixel, devicePixelRatio || 1), W = Math.round(w * d), H = Math.round(h * d);
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   return {w, h, d};
@@ -2717,7 +2762,7 @@ titulo() {
   ${aviso ? `<div class="aviso" role="status">${esc(aviso)}</div>` : ''}${confirmacaoHtml()}
   ${tem ? `<button class="pri" data-a="continuar">Continuar: ${esc(salvo.nome)} · faixa ${FAIXAS[salvo.faixa].n}</button>` : ''}
   ${confirmaNova ? `<div class="cx"><p>Começar de novo apaga a carreira atual.</p><div class="lin"><button class="pri" data-a="apagar">Apagar e começar</button><button data-a="cancelar">Manter</button></div></div>` : `<button class="${tem ? '' : 'pri'}" data-a="nova">Nova carreira</button>`}
-  <button data-a="praticar">Luta rápida (treino livre)</button><button class="pri" data-a="kata">🥋 Modo Kata · mini-game</button><button id="btnTelaCheia" data-a="full">⛶ ${document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'}</button><button data-a="ajuda">Guia com exemplos</button>
+  <button data-a="praticar">Luta rápida (treino livre)</button><button class="pri" data-a="kata">🥋 Modo Kata · acerte o kime</button><button id="btnTelaCheia" data-a="full">⛶ ${document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'}</button><button data-a="ajuda">Guia com exemplos</button>
   ${backupHtml()}
   <p class="mut peq">${nuvemEstado === 'carregando' ? 'Procurando carreira salva…' : nuvemEstado === 'ok' ? 'Sua carreira fica salva na sua conta.' : 'A carreira fica salva neste navegador.'}</p>`;
 },
@@ -2734,7 +2779,7 @@ ajuda() {
   return `<h2>Guia com exemplos</h2>
   <div class="cx"><h3>Como se mover</h3><p>Use o controle redondo (ou W A S D e setas) para andar em qualquer direção. Esquerda e direita seguem a imagem na tela; na câmera de luta, empurrar para cima ou para baixo circula o adversário.</p>
   <p><b>Esquiva</b> (Shift) é um passo rápido. Segure uma direção para escolher o lado; sem direção, o atleta sai de lado.</p>
-  <p>No celular, o controle fica embaixo à esquerda e os golpes à direita (dá para inverter em Pausa › Controles). A câmera <b>TV</b> mostra a luta como na transmissão, com você à esquerda; há também Luta, Geral e Atrás.</p></div>
+  <p>No celular, o controle fica embaixo à esquerda, com as defesas alta e baixa logo acima; os golpes formam um arco em volta do KIME, à direita (dá para inverter em Pausa › Controles). A câmera <b>TV</b> mostra a luta como na transmissão, com você à esquerda; há também Luta, Geral e Atrás.</p></div>
   <div class="cx"><h3>Como funciona o Shobu Nihon</h3><p>A luta de torneio dura <b>2 minutos</b>. Waza-ari vale <b>1 ponto</b> e Ippon vale <b>2 pontos</b>. Vence quem alcançar <b>2 Ippons ou 4 pontos</b>. O treino livre continua com 60 segundos.</p><p>No sistema de pontuação desta edição: Ippon em chute Jodan, soco válido nas costas do adversário ou soco válido quando ele está caído. As demais técnicas válidas pontuam Waza-ari.</p><p class="peq mut">A marcação automática do jogo é uma simulação simplificada; a decisão oficial depende dos árbitros.</p></div>
   <div class="cx"><h3>Golpes</h3><div class="rola"><table><thead><tr><th>Golpe</th><th>Pontos</th><th>Distância</th><th>Fôlego</th><th>Defesa</th></tr></thead><tbody>${Object.values(GOLPES).map(G => `<tr><td>${G.nome}</td><td>${G.pts || 'derruba'}</td><td>${num(G.min / 100)}–${num(G.max / 100)} m</td><td>${G.custo}</td><td>${G.alt}</td></tr>`).join('')}</tbody></table></div>
   <p class="peq">Um soco legal em adversário caído pode valer Ippon (3 pontos). Chutar um adversário caído é falta. O mawashi e a rasteira pegam melhor quem tenta sair de lado.</p></div>
@@ -2876,219 +2921,487 @@ function rivalidadesHtml(s) {
   const itens = (s.rivalidades || []).slice().sort((a, b) => (b.v + b.d) - (a.v + a.d));
   return `<div class="cx"><h3>Rivalidades</h3>${itens.length ? itens.slice(0, 8).map(x => { const r = ELENCO.find(e => e.nome === x.nome); return `<div class="item peq"><div><b>${bandeiraImg(x.pais || (r && r.pais))} ${esc(x.nome)}</b>${r ? ` <span class="mut">“${esc(r.apelido)}”</span>` : ''}<div class="mut">${x.v} vitória(s) · ${x.d} derrota(s) · ${x.ptsFeitos} × ${x.ptsSofridos} pontos</div></div><b class="${x.v >= x.d ? 'bom' : 'ruim'}">${x.v + x.d} luta(s)</b></div>`; }).join('') : '<p class="peq mut">Seus confrontos diretos aparecerão aqui após os torneios.</p>'}</div>`;
 }
-/* ===== Modo Kata: apresentação individual de competição e mini-game ===== */
-const KATA_FRENTE = 1.2;
-/* Coreografia demonstrativa original, inspirada no formato de apresentação individual de competição.
-   Não é apresentada como reprodução de um kata oficial específico. */
-const KATA_PASSOS = [
-  {acao:'rei', nome:'Saudação inicial', dica:'O atleta inicia a apresentação com uma saudação formal.', x:0,z:0,ang:KATA_FRENTE,tempo:1.25},
-  {acao:'base', nome:'Preparação', dica:'Assuma a posição inicial e estabilize a postura.', x:0,z:0,ang:KATA_FRENTE,tempo:1.0},
-  {acao:'defesa', nome:'Primeiro movimento', dica:'A sequência começa com deslocamento e uma posição defensiva.', x:0,z:78,ang:KATA_FRENTE,tempo:1.05},
-  {acao:'soco', nome:'Técnica de braço', dica:'Faça a ação no tempo da sequência e finalize com uma pausa nítida.', x:0,z:78,ang:KATA_FRENTE,tempo:1.0},
-  {acao:'giro', nome:'Mudança de direção', dica:'Gire para uma nova direção antes de continuar a apresentação.', x:0,z:78,ang:KATA_FRENTE+Math.PI/2,tempo:.95},
-  {acao:'defesaAlta', nome:'Posição defensiva', dica:'Continue a sequência na nova direção, mantendo o controle visual.', x:-78,z:78,ang:KATA_FRENTE+Math.PI/2,tempo:1.05},
-  {acao:'soco', nome:'Técnica seguinte', dica:'Execute a próxima ação e sustente brevemente a posição final.', x:-78,z:78,ang:KATA_FRENTE+Math.PI/2,tempo:1.0},
-  {acao:'giro', nome:'Segundo giro', dica:'A apresentação muda novamente de direção.', x:-78,z:78,ang:KATA_FRENTE+Math.PI,tempo:.95},
-  {acao:'deslocar', nome:'Deslocamento', dica:'Percorra a próxima linha do trajeto sem perder a continuidade.', x:-78,z:-8,ang:KATA_FRENTE+Math.PI,tempo:1.1},
-  {acao:'defesa', nome:'Defesa na nova linha', dica:'Marque a posição com firmeza antes de seguir.', x:-78,z:-8,ang:KATA_FRENTE+Math.PI,tempo:1.0},
-  {acao:'giro', nome:'Terceira mudança', dica:'Vire para o lado oposto e prepare o próximo trecho.', x:-78,z:-8,ang:KATA_FRENTE+Math.PI*1.5,tempo:.95},
-  {acao:'deslocar', nome:'Travessia do tatame', dica:'Desloque-se pela linha lateral da apresentação.', x:78,z:-8,ang:KATA_FRENTE+Math.PI*1.5,tempo:1.15},
-  {acao:'soco', nome:'Técnica de braço', dica:'Finalize a ação com uma pausa curta e controlada.', x:78,z:-8,ang:KATA_FRENTE+Math.PI*1.5,tempo:1.0},
-  {acao:'giro', nome:'Quarta mudança', dica:'Reoriente o corpo para a próxima direção da sequência.', x:78,z:-8,ang:KATA_FRENTE+Math.PI*2,tempo:.95},
-  {acao:'deslocar', nome:'Avanço', dica:'Avance pelo tatame mantendo o ritmo da apresentação.', x:78,z:78,ang:KATA_FRENTE+Math.PI*2,tempo:1.1},
-  {acao:'chute', nome:'Técnica de perna', dica:'A sequência inclui uma ação de perna e retorno controlado à base.', x:78,z:78,ang:KATA_FRENTE+Math.PI*2,tempo:1.0},
-  {acao:'giro', nome:'Quinta mudança', dica:'Mude a direção para alinhar o trecho final.', x:78,z:78,ang:KATA_FRENTE+Math.PI*2.5,tempo:.95},
-  {acao:'defesaAlta', nome:'Última sequência', dica:'Continue pelo trajeto e marque a posição final desta linha.', x:0,z:78,ang:KATA_FRENTE+Math.PI*2.5,tempo:1.05},
-  {acao:'giro', nome:'Retorno', dica:'Faça a última mudança de direção para voltar à posição inicial.', x:0,z:78,ang:KATA_FRENTE+Math.PI*3,tempo:.95},
-  {acao:'deslocar', nome:'Volta à marca', dica:'Retorne ao ponto inicial do tatame.', x:0,z:0,ang:KATA_FRENTE+Math.PI*3,tempo:1.15},
-  {acao:'kime', nome:'Finalização', dica:'Conclua com uma posição final estável e uma pausa clara.', x:0,z:0,ang:KATA_FRENTE,tempo:1.15},
-  {acao:'rei', nome:'Saudação final', dica:'Encerre a apresentação com a saudação final.', x:0,z:0,ang:KATA_FRENTE,tempo:1.2}
-];
+/* ===== Modo Kata: o atleta executa sozinho e o jogador acerta o tempo do kime ===== */
+/* Sequências adaptadas e simplificadas para o jogo; não são referência técnica oficial. */
+
+/* ---------- posturas (pernas e tronco), sempre com o lado direito à frente ---------- */
+const KT_BASES = {
+  zk:{g:[0,0,-.55], q:[0,68,0], n:[2,120,0], h:[5,145,0], k1:[44,44,17], p1:[50,0,17], k2:[-20,36,-19], p2:[-56,0,-19]},
+  kk:{g:[0,0,-1.35], q:[-14,70,0], n:[-14,122,0], h:[-12,147,0], k1:[30,42,6], p1:[40,0,4], k2:[-30,42,-46], p2:[-38,0,-16]},
+  kb:{g:[0,.75,-.75], q:[0,63,0], n:[1,115,0], h:[3,140,0], k1:[28,48,52], p1:[2,0,48], k2:[28,48,-52], p2:[2,0,-48]},
+  nk:{g:[0,0,-.85], q:[-12,73,0], n:[-10,125,0], h:[-8,150,0], k1:[32,46,8], p1:[22,3,6], k2:[16,38,-34], p2:[-18,0,-15]},
+  sc:{g:[0,-.2,-.35], q:[0,83,0], n:[1,135,0], h:[3,160,0], k1:[34,44,4], p1:[15,0,13], k2:[22,44,-12], p2:[-13,0,-15]},
+  hd:{g:[0,.45,-.45], q:[0,95,0], n:[0,147,0], h:[0,172,0], k1:[24,52,15], p1:[0,0,17], k2:[24,52,-15], p2:[0,0,-17]},
+  kz:{g:[0,.5,-.2], q:[0,66,0], n:[6,117,0], h:[10,142,0], k1:[34,38,-4], p1:[16,0,-5], k2:[20,26,10], p2:[-10,4,8]},
+  ts:{g:[0,.2,-.4], q:[0,90,0], n:[0,142,0], h:[1,167,0], k1:[40,78,12], p1:[8,46,0], k2:[26,48,-9], p2:[0,0,-7]}
+};
+/* ---------- braços (posições para o pescoço em [2,120,0]) ---------- */
+const KT_QUADRIL_D = {m1:[0,90,21], e1:[-22,94,29]}, KT_QUADRIL_E = {m2:[0,90,-21], e2:[-22,94,-29]};
+const kt = (...o) => Object.assign({}, ...o);
+const KT_BRACOS = {
+  gedan:  kt({g0:.45, m1:[46,64,20], e1:[26,86,27]}, KT_QUADRIL_E),
+  age:    kt({g0:.4, m1:[25,162,-9], e1:[23,133,27]}, KT_QUADRIL_E),
+  soto:   kt({g0:.45, m1:[40,130,10], e1:[28,100,25]}, KT_QUADRIL_E),
+  uchi:   kt({g0:.35, m1:[34,132,31], e1:[24,100,16]}, KT_QUADRIL_E),
+  oi:     kt({g0:.15, m1:[66,111,3], e1:[34,111,13]}, KT_QUADRIL_E),
+  gyaku:  kt({g0:-.5, m2:[66,111,-2], e2:[34,109,-13]}, KT_QUADRIL_D),
+  jodan:  kt({g0:.15, m1:[63,138,2], e1:[34,125,14]}, KT_QUADRIL_E),
+  shuto:  {g0:.65, m1:[42,128,17], e1:[20,102,27], m2:[16,103,2], e2:[-14,92,-27]},
+  haito:  {g0:.5, m1:[52,140,-3], e1:[30,126,28], m2:[2,96,-20], e2:[-22,96,-29]},
+  morote: {g0:.35, m1:[40,132,19], e1:[27,100,26], m2:[28,110,8], e2:[6,95,-23]},
+  dupla:  {g0:0, m1:[38,132,27], e1:[28,100,22], m2:[38,132,-27], e2:[28,100,-22]},
+  cruzG:  {g0:0, m1:[46,72,-4], e1:[24,90,24], m2:[46,78,5], e2:[24,92,-24]},
+  juji:   {g0:0, m1:[34,166,-6], e1:[22,136,25], m2:[34,162,7], e2:[22,134,-25]},
+  morZk:  {g0:0, m1:[64,116,9], e1:[34,109,21], m2:[64,116,-9], e2:[34,109,-21]},
+  yama:   {g0:.2, m1:[50,152,4], e1:[22,132,28], m2:[54,82,-4], e2:[28,90,-22]},
+  empi:   {g0:.7, m1:[14,117,-9], e1:[42,115,3], m2:[26,108,-13], e2:[0,96,-28]},
+  uraken: {g0:.5, m1:[44,148,14], e1:[30,114,24], m2:[10,98,-10], e2:[-12,96,-28]},
+  nukite: {g0:.2, m1:[66,100,2], e1:[34,103,13], m2:[24,94,2], e2:[-8,94,-27]},
+  tora:   {g0:0, m1:[44,136,11], e1:[22,111,27], m2:[44,82,-3], e2:[16,90,-27]},
+  hiraki: {g0:0, m1:[16,150,40], e1:[8,122,40], m2:[16,150,-40], e2:[8,122,-40]},
+  sukui:  {g0:.2, m1:[32,58,34], e1:[14,84,31], m2:[16,108,-4], e2:[-14,94,-28]},
+  lateral:{g0:0, m1:[9,126,64], e1:[8,112,36], m2:[8,108,4], e2:[-6,94,-28]},
+  kake:   {g0:.1, m1:[34,130,38], e1:[16,104,34], m2:[8,104,-4], e2:[-16,92,-27]},
+  grou:   {g0:.2, m1:[28,156,17], e1:[16,126,32], m2:[38,84,-6], e2:[6,98,-28]},
+  yoi:    {g0:0, m1:[22,82,10], e1:[8,104,28], m2:[22,82,-10], e2:[8,104,-28]},
+  ibuki:  {g0:0, m1:[30,128,20], e1:[24,96,19], m2:[30,128,-20], e2:[24,96,-19]}
+};
+/* mãos recolhidas antes do golpe */
+const KT_PREP = {
+  bloco: {g0:-.2, m1:[8,105,-17], e1:[17,92,21], m2:[34,116,6], e2:[8,98,-25]},
+  soco:  {g0:.1, m1:[0,90,21], e1:[-22,94,29], m2:[48,110,-7], e2:[25,104,-24]},
+  socoI: {g0:.35, m2:[0,90,-21], e2:[-22,94,-29], m1:[48,110,7], e1:[25,104,24]},
+  alto:  {g0:-.2, m1:[6,150,14], e1:[0,128,34], m2:[32,120,-4], e2:[10,100,-26]},
+  duplo: {g0:0, m1:[0,96,23], e1:[-22,98,28], m2:[0,96,-23], e2:[-22,98,-28]},
+  cruzado:{g0:0, m1:[24,116,-9], e1:[14,95,22], m2:[27,112,9], e2:[14,95,-22]}
+};
+/* técnicas: base, braços, preparação, membro que bate e nome */
+const KT_TEC = {
+  gedan:{b:'zk', a:'gedan', p:'bloco', hit:'m1', n:'Gedan-barai', d:'defesa baixa'},
+  age:{b:'zk', a:'age', p:'bloco', hit:'m1', n:'Age-uke', d:'defesa alta'},
+  soto:{b:'zk', a:'soto', p:'alto', hit:'m1', n:'Soto-uke', d:'defesa média de fora'},
+  uchi:{b:'zk', a:'uchi', p:'bloco', hit:'m1', n:'Uchi-uke', d:'defesa média de dentro'},
+  oi:{b:'zk', a:'oi', p:'soco', hit:'m1', n:'Oi-zuki', d:'soco com avanço'},
+  jodan:{b:'zk', a:'jodan', p:'soco', hit:'m1', n:'Jodan-zuki', d:'soco alto'},
+  gyaku:{b:'zk', a:'gyaku', p:'socoI', hit:'m2', n:'Gyaku-zuki', d:'soco invertido'},
+  shuto:{b:'kk', a:'shuto', p:'alto', hit:'m1', n:'Shuto-uke', d:'defesa com a mão em faca'},
+  haito:{b:'zk', a:'haito', p:'alto', hit:'m1', n:'Haito-uchi', d:'golpe lateral ao pescoço'},
+  morote:{b:'zk', a:'morote', p:'bloco', hit:'m1', n:'Morote-uke', d:'defesa reforçada'},
+  dupla:{b:'zk', a:'dupla', p:'cruzado', hit:'m1', n:'Kakiwake-uke', d:'abertura com os dois braços'},
+  cruzG:{b:'zk', a:'cruzG', p:'duplo', hit:'m1', n:'Juji-uke gedan', d:'defesa cruzada baixa'},
+  juji:{b:'zk', a:'juji', p:'duplo', hit:'m1', n:'Juji-uke jodan', d:'defesa cruzada alta'},
+  morZk:{b:'zk', a:'morZk', p:'duplo', hit:'m1', n:'Morote-zuki', d:'soco duplo'},
+  yama:{b:'zk', a:'yama', p:'duplo', hit:'m1', n:'Yama-zuki', d:'soco duplo em U'},
+  empi:{b:'zk', a:'empi', p:'bloco', hit:'m1', n:'Empi-uchi', d:'cotovelada'},
+  nukite:{b:'zk', a:'nukite', p:'soco', hit:'m1', n:'Nukite', d:'estocada com os dedos'},
+  uraken:{b:'kz', a:'uraken', p:'cruzado', hit:'m1', n:'Uraken-uchi', d:'golpe com as costas do punho'},
+  kibaZuki:{b:'kb', a:'oi', p:'soco', hit:'m1', n:'Shiko-zuki', d:'soco em base aberta'},
+  kibaGedan:{b:'kb', a:'gedan', p:'bloco', hit:'m1', n:'Shiko gedan-barai', d:'defesa baixa em base aberta'},
+  kibaEmpi:{b:'kb', a:'empi', p:'bloco', hit:'m1', n:'Kiba empi', d:'cotovelada em base aberta'},
+  lateral:{b:'kb', a:'lateral', p:'cruzado', hit:'m1', n:'Yoko-uchi', d:'golpe lateral em base aberta'},
+  sukui:{b:'kb', a:'sukui', p:'alto', hit:'m1', n:'Sukui-uke', d:'defesa em concha'},
+  kibaDupla:{b:'kb', a:'dupla', p:'cruzado', hit:'m1', n:'Morote chudan', d:'defesa dupla em base aberta'},
+  nekoTora:{b:'nk', a:'tora', p:'cruzado', hit:'m1', n:'Tora-guchi', d:'boca do tigre'},
+  nekoKake:{b:'nk', a:'kake', p:'bloco', hit:'m1', n:'Kake-uke', d:'defesa em gancho'},
+  nekoShuto:{b:'nk', a:'shuto', p:'alto', hit:'m1', n:'Neko shuto-uke', d:'defesa na base do gato'},
+  ibuki:{b:'sc', a:'ibuki', p:'cruzado', hit:'m1', n:'Sanchin morote-uke', d:'respiração e tensão'},
+  sanZuki:{b:'sc', a:'oi', p:'soco', hit:'m1', n:'Sanchin-zuki', d:'soco na base ampulheta'},
+  hiraki:{b:'sc', a:'hiraki', p:'cruzado', hit:'m1', n:'Hiraki', d:'abertura circular'},
+  hdYama:{b:'hd', a:'juji', p:'duplo', hit:'m1', n:'Jodan haishu', d:'mãos ao alto'},
+  hdHiraki:{b:'hd', a:'hiraki', p:'cruzado', hit:'m1', n:'Kaishu-uke', d:'abertura ampla'},
+  grou:{b:'ts', a:'grou', p:'cruzado', hit:'m1', n:'Tsuru-ashi dachi', d:'base da garça'},
+  mae:{chute:'mae', prep:'maeA', hit:'p1', n:'Mae-geri', d:'chute frontal'},
+  mawashi:{chute:'mawashi', prep:'mawashiB', hit:'p1', n:'Mawashi-geri', d:'chute circular'},
+  yoko:{chute:'yoko', prep:'yokoA', hit:'p1', n:'Yoko-geri', d:'chute lateral'},
+  tobi:{b:'kz', a:'uraken', p:'duplo', hit:'m1', n:'Tobi-komi', d:'salto e golpe', salto:true}
+};
+const KT_ESPELHO = p => {
+  const z = v => [v[0], v[1], -v[2]];
+  return {g:[-p.g[0], -p.g[2], -p.g[1]], q:z(p.q), n:z(p.n), h:z(p.h), e1:z(p.e2), m1:z(p.m2), e2:z(p.e1), m2:z(p.m1), k1:z(p.k2), p1:z(p.p2), k2:z(p.k1), p2:z(p.p1)};
+};
+function ktCompor(base, bracos) {
+  const b = KT_BASES[base], a = KT_BRACOS[bracos] || bracos, dx = b.n[0] - 2, dy = b.n[1] - 120;
+  const mv = v => [v[0] + dx, v[1] + dy, v[2]];
+  return {g:[a.g0, b.g[1], b.g[2]], q:b.q, n:b.n, h:b.h, k1:b.k1, p1:b.p1, k2:b.k2, p2:b.p2, e1:mv(a.e1), m1:mv(a.m1), e2:mv(a.e2), m2:mv(a.m2)};
+}
+const KT_CHUTES = (() => {
+  const yoko = {g:[1.1,-1.2,-1.5], q:[2,86,0], n:[-24,130,-3], h:[-31,155,-3], k1:[56,96,6], p1:[104,98,6], k2:[8,46,-18], p2:[-8,0,-14], e1:[16,104,22], m1:[50,108,10], e2:[-34,100,-24], m2:[-10,112,-8]};
+  const yokoA = {g:[.9,-.7,-1.2], q:[0,88,0], n:[-10,137,-2], h:[-12,162,-2], k1:[40,96,14], p1:[24,58,10], k2:[10,46,-16], p2:[-6,0,-14], e1:[16,106,24], m1:[40,118,10], e2:[-24,102,-26], m2:[-4,112,-10]};
+  /* maeA, mae, mawashi do kumite usam a perna esquerda: espelhados para a direita ficar à frente */
+  return {mae:KT_ESPELHO(POSE.mae), maeA:KT_ESPELHO(POSE.maeA), mawashi:KT_ESPELHO(POSE.mawashi), mawashiB:KT_ESPELHO(POSE.mawashiB), yoko, yokoA};
+})();
+const KT_YOI = ktCompor('hd', 'yoi');
+const KT_AR = {g:[.2,0,-.3], q:[0,92,0], n:[5,142,0], h:[9,167,0], k1:[34,80,16], p1:[16,50,13], k2:[16,60,-16], p2:[-26,46,-13], e1:[24,128,28], m1:[36,158,10], e2:[-8,112,-30], m2:[20,122,-10]};
+function ktPoses(id, lado) {
+  const t = KT_TEC[id], m = p => lado === 'E' ? KT_ESPELHO(p) : p;
+  let alvo, prep;
+  if (t.chute) { alvo = KT_CHUTES[t.chute]; prep = KT_CHUTES[t.prep]; }
+  else { alvo = ktCompor(t.b, t.a); prep = ktCompor(t.b, KT_PREP[t.p]); }
+  const hit = lado === 'E' ? ({m1:'m2', m2:'m1', p1:'p2', p2:'p1'})[t.hit] : t.hit;
+  return {alvo:m(alvo), prep:m(prep), hit, chute:!!t.chute, salto:!!t.salto, ar:m(KT_AR)};
+}
+
+/* ---------- repertório: [técnica, lado, direção em graus, avanço, opções]
+   direção: 0 = para os árbitros, 90 = esquerda do atleta, -90 = direita, 180 = fundo
+   opções: k = kiai, r = fator de ritmo (menor é mais rápido), l = lento com tensão, giro = salto com volta ---------- */
+const KATAS = {
+  shotokan:[
+    {id:'sk-heian', nome:'Heian Shodan', nivel:1, desc:'Base, defesas e socos em linhas retas.', passos:[
+      ['gedan','E',90,42],['oi','D',90,42],['gedan','D',-90,55],['oi','E',-90,42],['gedan','E',0,42],['age','D',0,34],['age','E',0,34],['age','D',0,34,{k:1}],
+      ['gedan','E',-90,40],['oi','D',-90,40],['gedan','D',90,55],['oi','E',90,40],['gedan','E',180,45],['oi','D',180,38],['oi','E',180,38],['oi','D',180,38,{k:1}],
+      ['shuto','E',-90,40],['shuto','D',-45,38],['shuto','D',90,50],['shuto','E',45,38]]},
+    {id:'sk-bassai', nome:'Bassai Dai', nivel:3, desc:'Força e mudanças rápidas de direção.', passos:[
+      ['morote','D',0,70],['uchi','E',180,45],['soto','D',180,0,{r:.7}],['soto','E',-90,35],['uchi','D',-90,0,{r:.7}],['sukui','D',0,30],['uchi','E',0,0,{r:.7}],
+      ['shuto','E',0,35,{r:.9}],['shuto','D',0,35,{r:.75}],['shuto','E',0,35,{r:.75}],['yoko','D',90,12,{k:1}],['gedan','D',90,22],
+      ['yama','D',180,35],['yama','E',180,35,{r:.85}],['yama','D',180,35,{r:.85}],['gedan','D',90,40],['kibaZuki','E',-90,45],['nekoShuto','D',45,38],['nekoShuto','E',-45,44,{k:1}]]},
+    {id:'sk-kanku', nome:'Kanku Dai', nivel:4, desc:'Kata longo: olhar ao céu, chutes e agachamento.', passos:[
+      ['hdYama','D',0,0,{l:1}],['hdHiraki','D',0,0,{l:1}],['shuto','E',90,40],['shuto','D',-90,60],['uchi','E',0,20],['gyaku','E',0,0,{r:.65}],
+      ['yoko','D',-90,10],['shuto','E',90,30],['yoko','E',90,10],['shuto','D',-90,30],['shuto','E',0,25],['shuto','D',0,30,{r:.75}],['nukite','D',0,35,{k:1}],
+      ['haito','E',180,35],['mae','D',180,20],['gedan','D',180,15],['mae','E',0,30],['cruzG','E',0,20,{r:.8}],['empi','D',90,40],['gedan','E',90,0],
+      ['juji','D',-90,45],['morZk','D',0,15],['tobi','D',0,60,{k:1}]]},
+    {id:'sk-enpi', nome:'Enpi', nivel:4, desc:'O voo da andorinha: sobe, desce e salta.', passos:[
+      ['sukui','D',90,25],['kibaZuki','E',90,0,{r:.8}],['gedan','D',-90,45],['jodan','D',-90,20],['gedan','D',-90,0,{r:.65}],['gedan','E',90,30],['jodan','E',90,15,{r:.8}],
+      ['gedan','E',0,25],['age','D',0,25],['empi','D',0,25,{r:.7}],['shuto','E',180,40],['shuto','D',180,40,{r:.8}],['nekoShuto','E',180,30,{r:.8}],
+      ['gyaku','E',0,40],['oi','D',0,35,{r:.65}],['oi','E',0,35,{r:.65,k:1}],['tobi','D',0,50,{giro:1}],['shuto','D',180,35,{k:1}]]}
+  ],
+  goju:[
+    {id:'gj-gekisai', nome:'Gekisai Dai Ichi', nivel:1, desc:'Primeiro kata: bases firmes e tora-guchi.', passos:[
+      ['age','E',90,35],['oi','D',90,38],['gedan','D',90,18],['age','D',-90,55],['oi','E',-90,38],['gedan','E',-90,18],['uchi','E',0,30],['uchi','D',0,38],['uchi','E',0,38],
+      ['mae','D',0,20],['empi','D',0,22,{r:.75}],['uraken','D',0,0,{r:.6}],['gedan','D',0,0,{r:.65}],['gyaku','D',0,0,{r:.65,k:1}],['nekoTora','D',-90,30,{l:1}],['nekoTora','E',90,50,{l:1,k:1}]]},
+    {id:'gj-saifa', nome:'Saifa', nivel:3, desc:'Escapes curtos, uraken e garra.', passos:[
+      ['morote','D',45,40],['uraken','D',45,0,{r:.7}],['morote','E',-45,45],['uraken','E',-45,0,{r:.7}],['morote','D',45,45],['uraken','D',45,0,{r:.7}],
+      ['kibaDupla','D',0,30,{l:1}],['mae','D',0,18],['gedan','D',0,18,{r:.7}],['mae','E',-90,25],['gedan','E',-90,18,{r:.7}],['yama','D',90,40],
+      ['sukui','E',180,40],['kibaZuki','D',180,0,{r:.7}],['nekoKake','D',0,40,{k:1}],['uraken','D',0,30],['gyaku','D',0,0,{r:.65,k:1}],['nekoTora','D',0,0,{l:1}]]},
+    {id:'gj-seienchin', nome:'Seienchin', nivel:3, desc:'Só mãos, em base shiko, com respiração lenta.', passos:[
+      ['sukui','D',45,45,{l:1}],['sukui','E',-45,50,{l:1}],['sukui','D',45,50,{l:1}],['nukite','E',0,15],['kibaGedan','D',0,25],['kibaGedan','E',0,35],['kibaGedan','D',0,35],
+      ['morote','D',-90,35],['morote','E',90,50],['kibaEmpi','D',45,35],['uraken','D',45,0,{r:.6}],['kibaGedan','D',180,45,{k:1}],['jodan','E',-135,35],['kibaEmpi','E',180,35],
+      ['yama','D',0,45],['nukite','D',0,25],['kibaZuki','E',0,0,{r:.7,k:1}],['nekoTora','D',180,30,{l:1}]]},
+    {id:'gj-kururunfa', nome:'Kururunfa', nivel:5, desc:'Mudanças bruscas de ritmo e mãos abertas.', passos:[
+      ['ibuki','D',0,25,{l:1}],['ibuki','E',0,25,{l:1}],['yoko','D',45,10,{r:.8}],['nekoKake','E',-45,30],['yoko','E',-45,10,{r:.8}],['nekoKake','D',45,30],
+      ['empi','D',90,35,{r:.7}],['gedan','D',90,0,{r:.6}],['empi','E',-90,50,{r:.7}],['gedan','E',-90,0,{r:.6}],['hiraki','D',0,35,{l:1}],['morZk','D',0,15],
+      ['kibaGedan','D',180,40],['haito','E',180,20,{r:.7}],['nukite','D',180,15,{r:.6,k:1}],['sukui','D',0,45],['hdYama','D',0,0,{l:1}],['nekoTora','D',0,15,{l:1,k:1}]]}
+  ],
+  shito:[
+    {id:'st-pinan', nome:'Pinan Nidan', nivel:1, desc:'Linhas limpas, defesas e socos.', passos:[
+      ['gedan','E',90,42],['oi','D',90,42],['gedan','D',-90,55],['oi','E',-90,42],['gedan','E',0,40],['age','D',0,32],['age','E',0,32],['age','D',0,32,{k:1}],
+      ['gedan','E',-90,40],['oi','D',-90,40],['gedan','D',90,55],['oi','E',90,40],['gedan','E',180,40],['oi','D',180,38],['oi','E',180,38],['oi','D',180,38,{k:1}],
+      ['nekoShuto','E',-90,40],['nekoShuto','D',-45,35],['nekoShuto','D',90,50],['nekoShuto','E',45,35]]},
+    {id:'st-bassai', nome:'Bassai Dai', nivel:3, desc:'Versão Shito: base do gato e quadril firme.', passos:[
+      ['morote','D',0,65],['soto','E',180,40],['uchi','D',180,0,{r:.7}],['soto','E',-90,35],['uchi','D',-90,0,{r:.7}],['sukui','D',0,35],['uchi','E',0,0,{r:.7}],
+      ['kibaZuki','D',0,0],['nekoShuto','E',0,35],['nekoShuto','D',0,35,{r:.75}],['nekoShuto','E',0,35,{r:.75}],['yoko','D',90,12,{k:1}],['dupla','D',180,35,{l:1}],
+      ['yama','D',180,25],['yama','E',180,35,{r:.85}],['kibaGedan','D',90,35],['nekoShuto','D',45,35],['nekoShuto','E',-45,45,{k:1}]]},
+    {id:'st-nipaipo', nome:'Nipaipo', nivel:4, desc:'Mãos da garça: movimentos circulares e secos.', passos:[
+      ['ibuki','D',0,20,{l:1}],['nekoKake','D',0,25],['haito','E',0,25,{r:.7}],['grou','D',90,25,{l:1}],['mae','D',90,20,{r:.8}],['morote','D',90,15,{r:.7}],
+      ['grou','E',-90,35,{l:1}],['mae','E',-90,20,{r:.8}],['nukite','E',-90,15,{r:.7,k:1}],['sukui','D',180,35],['kibaEmpi','E',180,25],['lateral','D',180,0,{r:.65}],
+      ['hiraki','D',0,40,{l:1}],['nekoTora','D',0,15],['uraken','D',45,25],['gyaku','D',45,0,{r:.6}],['grou','D',0,20,{l:1}],['nekoKake','E',0,25,{k:1}]]},
+    {id:'st-kushanku', nome:'Chatanyara Kushanku', nivel:5, desc:'Kata de alto nível: agachamentos, chutes e salto.', passos:[
+      ['hdYama','D',0,0,{l:1}],['hdHiraki','D',0,0,{l:1}],['nekoShuto','E',90,38],['nekoShuto','D',-90,55],['uchi','E',0,20,{r:.7}],['gyaku','E',0,0,{r:.55}],['yoko','D',-90,10],
+      ['nekoKake','E',90,35],['yoko','E',90,10],['haito','D',-90,35],['nekoShuto','E',0,28],['nukite','D',0,38,{k:1}],['kibaGedan','E',180,35],['mae','D',180,20,{r:.8}],
+      ['cruzG','D',180,25,{r:.7}],['grou','E',0,35,{l:1}],['empi','D',0,30,{r:.65}],['sukui','D',90,35],['kibaZuki','E',90,0,{r:.6}],['juji','D',-90,50,{r:.8}],['tobi','D',0,60,{giro:1,k:1}],['nekoShuto','D',0,15,{l:1}]]}
+  ],
+  wado:[
+    {id:'wd-pinan', nome:'Pinan Nidan', nivel:1, desc:'Movimentos leves e econômicos.', passos:[
+      ['soto','E',90,38],['gyaku','E',90,0,{r:.7}],['soto','D',-90,55],['gyaku','D',-90,0,{r:.7}],['gedan','E',0,38],['age','D',0,32],['jodan','E',0,32],['oi','D',0,32,{k:1}],
+      ['shuto','E',-90,40],['shuto','D',-45,35],['shuto','D',90,50],['shuto','E',45,35],['uchi','E',180,40],['mae','D',180,22],['gyaku','D',180,15,{r:.7}],['morote','D',180,38,{k:1}]]},
+    {id:'wd-seishan', nome:'Seishan', nivel:3, desc:'Tensão lenta no começo, explosão no fim.', passos:[
+      ['sanZuki','D',0,25,{l:1}],['sanZuki','E',0,28,{l:1}],['sanZuki','D',0,28,{l:1}],['dupla','D',0,0,{l:1}],['nekoKake','E',180,40],['gyaku','E',180,20],
+      ['nekoKake','D',90,35],['gyaku','D',90,20,{r:.7}],['nekoKake','E',-90,45],['gyaku','E',-90,20,{r:.7,k:1}],['mae','D',0,25],['uraken','D',0,20,{r:.65}],
+      ['mae','E',0,25],['gyaku','D',0,15,{r:.6}],['jodan','D',180,35],['sukui','D',0,30],['nekoShuto','D',0,10,{k:1}]]},
+    {id:'wd-kushanku', nome:'Kushanku', nivel:4, desc:'Amplo e rápido, com esquivas de corpo.', passos:[
+      ['hdYama','D',0,0,{l:1}],['hdHiraki','D',0,0,{l:1}],['shuto','E',90,40],['shuto','D',-90,58],['soto','E',0,20],['gyaku','E',0,0,{r:.6}],['yoko','D',-90,10],
+      ['shuto','E',90,30],['yoko','E',90,10],['shuto','D',-90,30],['shuto','E',0,28],['nukite','D',0,35,{k:1}],['haito','E',180,35],['mawashi','D',180,18],
+      ['gedan','D',180,18,{r:.75}],['cruzG','E',0,30],['empi','D',90,35],['morZk','D',-90,40],['tobi','D',0,60,{k:1}]]},
+    {id:'wd-chinto', nome:'Chinto', nivel:5, desc:'Equilíbrio em uma perna e giros.', passos:[
+      ['juji','D',0,30,{l:1}],['gedan','E',180,35],['grou','D',180,15,{l:1}],['mae','D',180,18,{r:.8}],['gyaku','D',180,15,{r:.6}],['kibaDupla','D',0,35],
+      ['grou','E',90,25,{l:1}],['yoko','E',90,12,{r:.85}],['empi','E',90,15,{r:.65,k:1}],['cruzG','D',-90,45],['grou','D',-90,10,{l:1}],['mawashi','D',-90,15,{r:.85}],
+      ['tobi','D',0,45,{giro:1,k:1}],['shuto','E',0,25],['shuto','D',0,30,{r:.75}],['grou','D',180,30,{l:1}],['morote','D',0,35],['gyaku','D',0,15,{r:.6,k:1}]]}
+  ]
+};
+const KT_ESTILO_DESC = {shotokan:'Bases longas e potência', goju:'Respiração, força e circulares', shito:'Precisão e repertório amplo', wado:'Fluidez e esquiva'};
+const KT_JANELA = {perfeito:.085, bom:.17, ok:.27, cedo:.55};
+const KT_PONTOS = {perfeito:1, bom:.75, ok:.45, erro:0};
+const KT_TEXTO = {perfeito:'PERFEITO!', bom:'BOM', ok:'REGULAR', erro:'ERROU'};
+const KT_COR = {perfeito:'#ffd54a', bom:'#59e39b', ok:'#7fb8ff', erro:'#ff5d6c'};
+const KT_APROXIMA = 1.05;
+
+/* ---------- linha do tempo ---------- */
+const ktRad = g => Math.PI / 2 - g * Math.PI / 180;
+function ktMontar(k) {
+  const segs = [], notas = [];
+  const largura = (() => { let x = 0, z = 0, a = 0, b = 0, c = 0, d = 0; for (const [, , dir, av] of k.passos) { x += Math.sin(dir * Math.PI / 180) * av; z += Math.cos(dir * Math.PI / 180) * av; a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, z); d = Math.max(d, z); } return {x:-(a + b) / 2, z:-(c + d) / 2}; })();
+  let t = 0, at = {pose:POSE.atencao, x:largura.x, z:largura.z, ang:ktRad(0)};
+  const por = (para, dur, extra) => { const s = Object.assign({t0:t, lead:dur, de:at, para, prep:null}, extra); segs.push(s); at = para; t += dur + ((extra && extra.pausa) || 0); return s; };
+  const parado = pose => Object.assign({}, at, {pose});
+  por(parado(POSE.rei), .75, {pausa:.45, nome:'Rei', desc:'saudação', anuncio:k.nome});
+  por(parado(POSE.atencao), .55, {pausa:.1, nome:'Yoi', desc:'preparar'});
+  por(parado(KT_YOI), .7, {pausa:.5, nome:k.nome, desc:'concentre-se no kime'});
+  k.passos.forEach(([id, lado, dir, av, op], i) => {
+    op = op || {};
+    const T = KT_TEC[id], P = ktPoses(id, lado), rad = dir * Math.PI / 180, nivel = 1.06 - (k.nivel - 1) * .045;
+    const lead = Math.max(.52, (op.l ? 1.45 : P.salto ? 1.3 : P.chute ? 1.05 : .92) * (op.r || 1) * nivel);
+    const para = {pose:P.alvo, x:at.x + Math.sin(rad) * av, z:at.z + Math.cos(rad) * av, ang:ktRad(dir)};
+    const proximo = k.passos[i + 1], rapido = proximo && proximo[4] && proximo[4].r < .75;
+    const s = por(para, lead, {pausa:(rapido ? .14 : .34) + (op.k ? .3 : 0), prep:P.prep, ar:P.ar, hit:P.hit, chute:P.chute, salto:P.salto, giro:!!op.giro, lento:!!op.l, kiai:!!op.k, nome:T.n, desc:T.d});
+    s.nota = notas.length; notas.push({t:s.t0 + s.lead, seg:s, res:null, peso:op.k ? 1.5 : 1});
+  });
+  const fimGolpes = t;
+  t += .35;
+  const fim = {pose:KT_YOI, x:largura.x, z:largura.z, ang:ktRad(0)};
+  por(fim, 1.1, {pausa:.25, nome:'Yame', desc:'retorno à marca'});
+  por(parado(POSE.atencao), .5, {pausa:.1, nome:'Naore', desc:'sentido'});
+  por(parado(POSE.rei), .65, {pausa:.4, nome:'Rei', desc:'saudação final'});
+  por(parado(POSE.atencao), .55, {pausa:.35, nome:'', desc:''});
+  return {segs, notas, total:t, fimGolpes};
+}
+/* posição, direção e pose do atleta no instante T */
+function ktQuadro(linha, T) {
+  let s = linha.segs[0];
+  for (const q of linha.segs) { if (q.t0 <= T) s = q; else break; }
+  const u = clamp((T - s.t0) / s.lead, 0, 1), de = s.de, para = s.para;
+  let pose;
+  if (!s.prep) pose = misturar(de.pose, para.pose, suaveT(u));
+  else if (s.salto) pose = u < .62 ? misturar(de.pose, s.ar, suaveT(u / .62)) : misturar(s.ar, para.pose, Math.pow((u - .62) / .38, 1.8));
+  else if (s.lento) pose = u < .4 ? misturar(de.pose, s.prep, suaveT(u / .4)) : misturar(s.prep, para.pose, suaveT((u - .4) / .6));
+  else pose = u < .6 ? misturar(de.pose, s.prep, suaveT(u / .6)) : misturar(s.prep, para.pose, Math.pow((u - .6) / .4, 2.3));
+  const c = {}; for (const k in pose) c[k] = pose[k].slice();
+  const dist = Math.hypot(para.x - de.x, para.z - de.z), virada = difAng(de.ang, para.ang);
+  /* os pés saem do chão um de cada vez durante deslocamentos e giros */
+  if (s.prep && !s.chute && !s.salto && (dist > 8 || Math.abs(virada) > .3)) {
+    const a = Math.sin(Math.PI * clamp(u / .5, 0, 1)) * 11, b = Math.sin(Math.PI * clamp((u - .42) / .5, 0, 1)) * 9;
+    c.p1[1] += a; c.k1[1] += a * .5; c.p2[1] += b; c.k2[1] += b * .5;
+  }
+  /* depois do kime: o quadril assenta e o corpo respira */
+  const pos = T - s.t0 - s.lead;
+  if (pos > 0) {
+    const trava = s.prep ? Math.exp(-pos * 11) * Math.cos(pos * 34) : 0, ar = Math.sin(T * 3.1) * .55 * Math.min(1, pos * 2);
+    for (const k of ['q','n','h','e1','m1','e2','m2']) c[k][1] += ar - trava * (k[0] === 'm' ? 1.2 : 2.6);
+    if (s.hit && s.hit[0] === 'm') c[s.hit][0] += trava * 3.2;
+  }
+  if (s.salto) { const y = Math.sin(Math.PI * clamp((u - .2) / .8, 0, 1)) * 58; for (const k in c) if (k !== 'g') c[k][1] += y; }
+  const um = suaveT(clamp(u / (s.salto ? 1 : .9), 0, 1));
+  let ang = de.ang + virada * suaveT(clamp(u / .58, 0, 1));
+  if (s.giro) ang += Math.PI * 2 * suaveT(clamp((u - .18) / .76, 0, 1));
+  return {seg:s, u, pose:c, x:de.x + (para.x - de.x) * um, z:de.z + (para.z - de.z) * um, ang};
+}
+
+/* ---------- efeito de impacto (usado no kata e no kumite): anel de choque e faíscas ---------- */
+function efeitoImpacto(M, p, k, c, forca) {
+  if (!p || k < 0 || k >= 1) return;
+  const f = forca || 1, e = 1 - Math.pow(1 - k, 3), esp = (1 - k) * 2.1 * f;
+  const anel = [];
+  for (let i = 0; i <= 18; i++) { const a = i / 18 * Math.PI * 2, r = (7 + 36 * e) * f; anel.push({p:[p[0] + Math.cos(a) * r, p[1] + Math.sin(a) * r, p[2]], rx:esp, rz:esp}); }
+  M.tubo(anel, c, LUZ, {lados:5, inicio:false, fim:false});
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2 + .4, d = [Math.cos(a), Math.sin(a), Math.sin(a * 3) * .5], r0 = (5 + 34 * e) * f, r1 = r0 + (22 * (1 - k)) * f;
+    M.tubo([{p:V.add(p, V.mul(d, r0)), rx:esp, rz:esp}, {p:V.add(p, V.mul(d, r1)), rx:.15, rz:.15}], c, LUZ, {lados:5});
+  }
+}
+function ondaNoChao(M, x, z, k, c) {
+  if (k < 0 || k >= 1) return;
+  const r = 24 + 105 * (1 - Math.pow(1 - k, 2.4)), esp = (1 - k) * 3.4 + .2, anel = [];
+  for (let i = 0; i <= 28; i++) { const a = i / 28 * Math.PI * 2; anel.push({p:[x + Math.cos(a) * r, 2.5, z + Math.sin(a) * r], rx:esp, rz:.7, u:[Math.cos(a), 0, Math.sin(a)]}); }
+  M.tubo(anel, c, LUZ, {lados:5, inicio:false, fim:false});
+}
+
+/* ---------- estado, recordes e telas ---------- */
 let kata = null;
+const ktRecordes = () => { try { const r = JSON.parse(ler('dojo-kata-recordes', '{}')); return r && typeof r === 'object' ? r : {}; } catch (e) { return {}; } };
+const ktBuscar = id => Object.values(KATAS).flat().find(k => k.id === id);
 function criarKata() {
-  return {
-    anim:criarAnimador(),
-    f:{lado:0,x:0,z:0,ang:KATA_FRENTE,vx:0,vz:0,caido:0,guarda:'rei',esq:null,stam:100,stamMax:100,acao:null,mov:null},
-    t:0,antes:0,started:false,demo:false,complete:false,index:0,errors:0,elapsed:0,demoClock:0,
-    demoIndex:0,nota:0,status:'Veja a demonstração de competição ou inicie o desafio.',
-    visual:S ? S.visual : {pele:0,gi:'#f4f2ec',calca:'#f4f2ec',corte:0,barba:false}, faixa:S ? S.faixa : 0
-  };
+  const meu = (S && S.escola) || (valido(salvo) && salvo.escola) || 'shotokan';
+  let estilo = ler('dojo-kata-estilo', meu); if (!KATAS[estilo]) estilo = 'shotokan';
+  if (S && KATAS[S.escola]) estilo = S.escola;
+  return {fase:'menu', estilo, meu:S ? S.escola : null, id:KATAS[estilo][0].id, t:0, antes:0, cam:null,
+    visual:S ? S.visual : {pele:0, gi:'#f4f2ec', calca:'#f4f2ec', corte:0, barba:false}, faixa:S ? S.faixa : 0};
 }
-function iniciarKata() {
-  kata = criarKata();
-  ir('kata');
+function iniciarKata() { kata = criarKata(); ir('kata'); }
+function sairKata() { kata = null; ir(S ? 'carreira' : 'titulo'); }
+function ktExecutar(assistir) {
+  const k = ktBuscar(kata.id);
+  Object.assign(kata, {fase:'exec', assistir:!!assistir, k, linha:ktMontar(k), relogio:0, pausa:false, prox:0, combo:0, melhorCombo:0, conta:{perfeito:0, bom:0, ok:0, erro:0},
+    anim:{rastro:[]}, efeito:null, falha:0, juizo:0, cam:null, antes:0, segAtual:null, aperto:0, resultado:null});
+  tocarSom('entrada'); ir('kata');
 }
-function kataMover(p, instant) {
-  if (!kata || !p) return;
-  const f = kata.f;
-  if (instant) {
-    f.x = p.x; f.z = p.z; f.ang = p.ang; f.vx = 0; f.vz = 0; f.mov = null;
-    return;
-  }
-  f.mov = {x0:f.x,z0:f.z,a0:f.ang,x1:p.x,z1:p.z,a1:p.ang,t:0,dur:p.tempo || .9};
-  if (Math.hypot(p.x-f.x,p.z-f.z) > 3 || Math.abs(difAng(f.ang,p.ang)) > .08) f.guarda = null;
-}
-function kataAtualizarMovimento(x, dt) {
-  const f = x.f, m = f.mov;
-  if (!m) { f.vx = 0; f.vz = 0; return; }
-  const px = f.x, pz = f.z;
-  m.t += dt;
-  const u = suaveT(Math.min(1,m.t/m.dur));
-  f.x = m.x0 + (m.x1-m.x0)*u;
-  f.z = m.z0 + (m.z1-m.z0)*u;
-  f.ang = m.a0 + difAng(m.a0,m.a1)*u;
-  f.vx = dt > 0 ? (f.x-px)/dt : 0;
-  f.vz = dt > 0 ? (f.z-pz)/dt : 0;
-  if (m.t >= m.dur) { f.x=m.x1; f.z=m.z1; f.ang=m.a1; f.mov=null; f.vx=0; f.vz=0; }
-}
-function kataPose(acao, passo) {
-  if (!kata) return;
-  const f = kata.f;
-  f.acao = null;
-  if (passo) kataMover(passo, false);
-  if (acao === 'rei') f.guarda = 'rei';
-  else if (acao === 'base') f.guarda = 'atencao';
-  else if (acao === 'defesa') f.guarda = 'baixo';
-  else if (acao === 'defesaAlta') f.guarda = 'alto';
-  else if (acao === 'kime') f.guarda = 'zanshin';
-  else if (acao === 'giro' || acao === 'deslocar') f.guarda = null;
-  else {
-    f.guarda = null;
-    f.acao = {g:acao === 'chute' ? 'mae' : 'gyaku', t:0, T:acao === 'chute' ? .78 : .66};
-  }
-}
-function kataAtualizarUI() {
-  if (!kata) return;
-  const q = id => document.getElementById(id), total = KATA_PASSOS.length;
-  const atual = KATA_PASSOS[kata.index];
-  const nome = kata.complete ? 'Apresentação concluída!' : kata.demo ? 'Demonstração · ' + KATA_PASSOS[kata.demoIndex].nome : kata.started ? (atual ? atual.nome : 'Concluído') : 'Kata de competição';
-  if (q('kataNome')) q('kataNome').textContent = nome;
-  if (q('kataDica')) q('kataDica').textContent = kata.complete ? 'Você concluiu o percurso completo. Confira sua avaliação e tente novamente.' : kata.demo ? KATA_PASSOS[kata.demoIndex].dica : kata.started ? (atual ? atual.dica : 'Muito bem!') : 'Apresentação individual com deslocamentos pelo tatame, mudanças de direção, pausas e finalização.';
-  if (q('kataContador')) q('kataContador').textContent = kata.complete ? kata.nota + '/100' : (kata.demo ? kata.demoIndex + 1 : kata.index) + '/' + total;
-  if (q('kataBarra')) q('kataBarra').style.width = ((kata.complete ? total : kata.demo ? kata.demoIndex : kata.index) / total * 100) + '%';
-  if (q('kataStatus')) q('kataStatus').textContent = kata.status;
-  if (q('kataErros')) q('kataErros').textContent = 'Erros: ' + kata.errors + (kata.started ? ' · Tempo: ' + kata.elapsed.toFixed(1) + ' s' : ' · Sequência: ' + total + ' etapas');
-  if (q('kataFinal')) { q('kataFinal').hidden = !kata.complete; q('kataFinal').textContent = 'Nota do mini-game: ' + kata.nota + '/100 · ' + kata.errors + ' erro(s) · ' + kata.elapsed.toFixed(1) + ' segundos'; }
-  $app.querySelectorAll('[data-kata-action]').forEach(b => { b.disabled = !kata.started || kata.demo || kata.complete; });
-  const start = q('kataStart'); if (start) start.textContent = kata.started && !kata.complete ? 'Reiniciar desafio' : kata.complete ? 'Tentar novamente' : 'Começar desafio';
-}
-function kataIniciarDesafio() {
-  if (!kata) return;
-  kata.started = true; kata.demo = false; kata.complete = false; kata.index = 0; kata.errors = 0; kata.elapsed = 0; kata.status = 'Desafio iniciado. Execute a saudação inicial.';
-  kata.anim = criarAnimador(); kata.f.mov = null; kata.f.acao = null; kata.f.guarda = 'rei'; kataMover(KATA_PASSOS[0], true);
-  kataAtualizarUI();
-}
-function kataDemonstrar() {
-  if (!kata) return;
-  kata.started = false; kata.demo = true; kata.complete = false; kata.demoIndex = 0; kata.demoClock = 0; kata.status = 'Observe o percurso e as mudanças de direção da apresentação.';
-  kata.anim = criarAnimador(); kata.f.mov = null; kata.f.acao = null; kata.f.guarda = 'rei'; kataMover(KATA_PASSOS[0], true);
-  kataPose(KATA_PASSOS[0].acao, KATA_PASSOS[0]); kataAtualizarUI();
-}
-function kataAcao(acao) {
-  if (!kata || !kata.started || kata.demo || kata.complete) return;
-  const esperado = KATA_PASSOS[kata.index];
-  if (!esperado) return;
-  if (acao === esperado.acao) {
-    kataPose(acao, esperado);
-    kata.index++;
-    kata.status = 'Correto! ' + esperado.nome + '.';
-    if (kata.index >= KATA_PASSOS.length) {
-      kata.complete = true;
-      const penalidadeTempo = Math.max(0, 25 - kata.elapsed) * .35 + Math.max(0, kata.elapsed - 90) * .45;
-      kata.nota = Math.max(0, Math.min(100, Math.round(100 - kata.errors * 7 - penalidadeTempo)));
-      kata.status = 'Apresentação concluída!';
-      kata.f.guarda = 'rei';
-    }
-  } else {
-    kata.errors++;
-    kata.status = 'Ação diferente. Próxima etapa: ' + esperado.nome + '. Tente novamente.';
-  }
-  kataAtualizarUI();
-}
-function desenharKataMapa() {
-  const c = document.getElementById('kataMapa');
-  if (!c || !kata) return;
-  const g = c.getContext('2d'), w=c.width, h=c.height;
-  g.clearRect(0,0,w,h);
-  g.fillStyle='#0b111b'; g.fillRect(0,0,w,h);
-  g.strokeStyle='#ffffff16'; g.lineWidth=1;
-  for(let i=1;i<4;i++){g.beginPath();g.moveTo(w*i/4,7);g.lineTo(w*i/4,h-7);g.stroke();g.beginPath();g.moveTo(7,h*i/4);g.lineTo(w-7,h*i/4);g.stroke();}
-  const map = p => [8+(p.x+90)/180*(w-16), h-8-(p.z+20)/110*(h-16)];
-  g.beginPath(); KATA_PASSOS.forEach((p,i)=>{const q=map(p);if(!i)g.moveTo(q[0],q[1]);else g.lineTo(q[0],q[1]);});
-  g.strokeStyle='#e3b54b';g.lineWidth=2.4;g.lineJoin='round';g.stroke();
-  const cur=map(kata.f);g.fillStyle='#fff';g.beginPath();g.arc(cur[0],cur[1],5.3,0,Math.PI*2);g.fill();g.strokeStyle='#d9414b';g.lineWidth=2;g.stroke();
-  const ini=map(KATA_PASSOS[0]);g.fillStyle='#60d394';g.beginPath();g.arc(ini[0],ini[1],3.2,0,Math.PI*2);g.fill();
-}
+function ktMenu() { kata.fase = 'menu'; kata.antes = 0; kata.cam = null; ir('kata'); }
 function telaKata() {
   if (!kata) kata = criarKata();
-  if (!render3d(1)) {
-    document.body.classList.remove('em-luta'); document.body.classList.add('em-kata');
-    $app.innerHTML = '<div class="cx"><h2>Modo Kata</h2><p>O navegador não disponibilizou o WebGL necessário para o personagem 3D. Atualize o navegador e ative a aceleração de hardware.</p><button class="pri" data-a="titulo">Voltar ao menu</button></div>';
-    return;
-  }
   document.body.classList.remove('em-luta'); document.body.classList.add('em-kata');
-  $app.innerHTML = `<main class="kata-tela ${modoToque() ? 'toque' : 'mouse'}" id="kataTela">
-    <section class="kata-stage" id="kataStage">
-      <div class="kata-top"><span class="kata-tag">DOJÔ · KATA DE COMPETIÇÃO</span><button type="button" id="kataSair">✕ Sair</button></div>
-      <div class="kata-hud"><strong id="kataNome">Kata de competição</strong><span id="kataDica">Apresentação individual com deslocamentos pelo tatame.</span></div>
-      <canvas class="kata-mapa" id="kataMapa" width="154" height="112" aria-hidden="true"></canvas>
-    </section>
-    <section class="kata-panel" aria-label="Controles do modo Kata">
-      <div class="kata-resumo"><div><strong>Execute a apresentação na ordem</strong><p id="kataErros">Erros: 0 · Sequência: ${KATA_PASSOS.length} etapas</p></div><div class="kata-contador" id="kataContador">0/${KATA_PASSOS.length}</div></div>
-      <div class="kata-progresso"><i id="kataBarra"></i></div>
-      <div class="kata-status" id="kataStatus" aria-live="polite">Demonstração de kata individual. Use os comandos para reproduzir a sequência do mini-game.</div>
-      <div class="kata-acoes">
-        <button type="button" data-kata-action="rei">REI</button>
-        <button type="button" data-kata-action="base">BASE</button>
-        <button type="button" data-kata-action="deslocar">PASSO</button>
-        <button type="button" data-kata-action="giro">GIRO</button>
-        <button type="button" data-kata-action="defesa">DEFESA BAIXA</button>
-        <button type="button" data-kata-action="defesaAlta">DEFESA ALTA</button>
-        <button type="button" data-kata-action="soco">SOCO</button>
-        <button type="button" data-kata-action="chute">CHUTE</button>
-        <button type="button" data-kata-action="kime">KIME</button>
-      </div>
-      <div class="kata-final" id="kataFinal" hidden></div>
-      <div class="kata-util"><button type="button" id="kataDemo">▶ Ver apresentação</button><button type="button" class="destaque" id="kataStart">Começar desafio</button><button type="button" id="kataHome">Menu principal</button></div>
-      <p class="peq mut" style="margin:0;text-align:center">Sequência demonstrativa original inspirada no formato de competição; não representa um kata oficial específico.</p>
-      <p class="kata-ref" style="margin:0;text-align:center">Referências WKF de Kata (ranking consultado em nov/2026): ${KATA_REFERENCIAS_WKF.map(a => `<b>${a.nome}</b> (${a.divisao} · ${a.pais})`).join(" · ")}. Avatares e coreografia são genéricos, sem reproduzir os atletas.</p>
-    </section>
-  </main>`;
-  document.getElementById('kataStage').prepend(cv3);
-  document.getElementById('kataSair').onclick = () => ir(S ? 'carreira' : 'titulo');
-  document.getElementById('kataHome').onclick = () => ir('titulo');
-  document.getElementById('kataStart').onclick = kataIniciarDesafio;
-  document.getElementById('kataDemo').onclick = kataDemonstrar;
-  $app.querySelectorAll('[data-kata-action]').forEach(b => b.addEventListener('click', () => kataAcao(b.dataset.kataAction)));
-  kataAtualizarUI(); desenharKataMapa();
+  if (!render3d(1)) {
+    $app.innerHTML = '<div class="cx kt-erro"><h2>Modo Kata</h2><p>O navegador não disponibilizou o WebGL necessário para o personagem 3D. Atualize o navegador e ative a aceleração de hardware.</p><button class="pri" id="ktSair">Voltar ao menu</button></div>';
+    document.getElementById('ktSair').onclick = sairKata; return;
+  }
+  if (kata.fase === 'menu') ktTelaMenu(); else ktTelaExec();
+  document.querySelector('.kt-palco').prepend(cv3);
   kata.antes = 0; pararAnimacao(); quadro = requestAnimationFrame(rodarKata);
 }
-function rodarKata(ts) {
-  if (tela !== 'kata' || !kata || !document.getElementById('kataStage')) return;
-  const x = kata, dt = x.antes ? Math.min(.05, (ts - x.antes) / 1000) : 0; x.antes = ts; x.t += dt;
-  if (x.started && !x.complete && !x.demo) x.elapsed += dt;
-  if (x.demo) {
-    x.demoClock += dt;
-    const passoAtual = KATA_PASSOS[x.demoIndex];
-    if (passoAtual && x.demoClock >= passoAtual.tempo + .15) {
-      x.demoClock -= passoAtual.tempo + .15; x.demoIndex++;
-      if (x.demoIndex >= KATA_PASSOS.length) {
-        x.demo = false; x.demoIndex = KATA_PASSOS.length - 1; x.status = 'Apresentação concluída. Agora você pode iniciar o desafio.'; x.f.guarda='rei';
-      } else kataPose(KATA_PASSOS[x.demoIndex].acao, KATA_PASSOS[x.demoIndex]);
-      kataAtualizarUI();
-    }
+function ktTelaMenu() {
+  $app.innerHTML = `<main class="kt menu">
+    <section class="kt-palco"><button type="button" class="kt-redondo sair" id="ktSair" aria-label="Sair do modo Kata">✕</button><div class="kt-selo">MODO KATA</div></section>
+    <section class="kt-painel" aria-label="Escolha do kata">
+      <div class="kt-estilos" role="tablist" aria-label="Estilo">${Object.entries(ESCOLAS).map(([k, e]) => `<button type="button" role="tab" data-estilo="${k}">${e.nome}${kata.meu === k ? '<small>seu estilo</small>' : ''}</button>`).join('')}</div>
+      <div class="kt-lista" id="ktLista"></div>
+      <div class="kt-rodape"><button type="button" id="ktAssistir">▶ Só assistir</button><button type="button" class="destaque" id="ktJogar">Executar kata</button></div>
+    </section></main>`;
+  const lista = () => {
+    const rec = ktRecordes();
+    $app.querySelectorAll('[data-estilo]').forEach(b => { const on = b.dataset.estilo === kata.estilo; b.classList.toggle('sel', on); b.setAttribute('aria-selected', on); });
+    document.getElementById('ktLista').innerHTML = `<p class="kt-sub">${KT_ESTILO_DESC[kata.estilo]} · toque no kata e depois em Executar. O atleta faz tudo sozinho; você acerta o <b>kime</b>.</p>` +
+      KATAS[kata.estilo].map(k => `<button type="button" class="kt-item ${k.id === kata.id ? 'sel' : ''}" data-kata="${k.id}" aria-pressed="${k.id === kata.id}">
+        <span><b>${k.nome}</b><small>${k.desc}</small><small class="kt-meta"><i aria-label="Dificuldade ${k.nivel} de 5">${'★'.repeat(k.nivel)}${'☆'.repeat(5 - k.nivel)}</i> · ${k.passos.length} kimes · ${Math.round(ktMontar(k).total)} s</small></span>
+        <em>${typeof rec[k.id] === 'number' ? rec[k.id].toFixed(1) : '—'}<small>recorde</small></em></button>`).join('') +
+      `<p class="kt-aviso">Sequências adaptadas e simplificadas para o jogo; não servem como referência técnica oficial. Referências WKF de Kata (ranking consultado em nov/2026): ${KATA_REFERENCIAS_WKF.map(a => `${a.nome} (${a.divisao} · ${a.pais})`).join(' · ')}. Avatares e movimentos são genéricos.</p>`;
+    $app.querySelectorAll('[data-kata]').forEach(b => b.onclick = () => { kata.id = b.dataset.kata; tocarSom('clique'); const y = document.getElementById('ktLista').scrollTop; lista(); document.getElementById('ktLista').scrollTop = y; });
+  };
+  $app.querySelectorAll('[data-estilo]').forEach(b => b.onclick = () => { kata.estilo = b.dataset.estilo; kata.id = KATAS[kata.estilo][0].id; gravar('dojo-kata-estilo', kata.estilo); tocarSom('clique'); lista(); document.getElementById('ktLista').scrollTop = 0; });
+  document.getElementById('ktSair').onclick = sairKata;
+  document.getElementById('ktJogar').onclick = () => ktExecutar(false);
+  document.getElementById('ktAssistir').onclick = () => ktExecutar(true);
+  lista();
+}
+function ktTelaExec() {
+  const a = kata.assistir;
+  $app.innerHTML = `<main class="kt exec ${prefControles.canhoto ? 'canhoto' : ''} ${a ? 'assistir' : ''}" id="ktTela">
+    <section class="kt-palco"></section>
+    <div class="kt-topo"><button type="button" class="kt-redondo" id="ktPausa" aria-label="Pausar">II</button>
+      <div class="kt-titulo"><b>${kata.k.nome}</b><div class="kt-barra"><i id="ktBarra"></i></div></div>
+      <div class="kt-placar"><b id="ktNota">${a ? '▶' : '0%'}</b><small id="ktCont">0/${kata.linha.notas.length}</small></div></div>
+    <div class="kt-nome" aria-live="polite"><b id="ktTec"></b><span id="ktTecSub"></span></div>
+    <div class="kt-juizo" id="ktJuizo" aria-live="polite"></div>
+    ${a ? '<div class="kt-dica fixa">Assistindo · sem pontuação</div>' : `<div class="kt-dica" id="ktDica">Toque quando o anel encostar no botão</div>
+    <div class="kt-kimebox"><canvas id="ktAnel" width="300" height="300" aria-hidden="true"></canvas><button type="button" id="ktKime" aria-label="Kime"><b>KIME</b><small>toque</small></button></div>`}
+  </main>`;
+  document.getElementById('ktPausa').onclick = e => { e.stopPropagation(); ktPausar(true); };
+  const tela_ = document.getElementById('ktTela');
+  /* a tela inteira vale como kime: o dedo não precisa procurar o botão */
+  tela_.addEventListener('pointerdown', e => { if (e.target.closest('#ktPausa,.pause-layer')) return; e.preventDefault(); ktApertar(); });
+  tela_.addEventListener('contextmenu', e => e.preventDefault());
+  const b = document.getElementById('ktKime');
+  if (b) b.addEventListener('click', e => { if (e.detail === 0) ktApertar(); });
+}
+function ktPausar(estado) {
+  if (!kata || kata.fase !== 'exec' || !document.getElementById('ktTela')) return;
+  kata.pausa = estado; kata.antes = 0;
+  const velho = document.getElementById('ktMenuPausa'); if (velho) velho.remove();
+  if (!estado) return;
+  const m = document.createElement('div'); m.id = 'ktMenuPausa'; m.className = 'pause-layer';
+  m.innerHTML = `<div class="pause-card" role="dialog" aria-modal="true"><h2>Kata pausado</h2><button class="pri" data-k="voltar">Continuar</button><button data-k="denovo">Recomeçar</button><button data-k="som">Som: ${somLigado ? 'ligado' : 'desligado'}</button><button data-k="menu">Escolher outro kata</button></div>`;
+  document.getElementById('ktTela').appendChild(m);
+  m.onclick = e => { const q = e.target.closest('[data-k]'); if (!q) return; const k = q.dataset.k;
+    if (k === 'voltar') ktPausar(false); else if (k === 'denovo') ktExecutar(kata.assistir); else if (k === 'menu') ktMenu(); else { alternarSom(); q.textContent = 'Som: ' + (somLigado ? 'ligado' : 'desligado'); } };
+}
+function ktApertar() {
+  const x = kata; if (!x || x.fase !== 'exec' || x.pausa || x.assistir || x.resultado) return;
+  /* soma o tempo desde o último quadro desenhado, para medir o toque com precisão */
+  const agora = x.relogio + (x.antes ? clamp((performance.now() - x.antes) / 1000, 0, .05) : 0);
+  const b = document.getElementById('ktKime'); if (b) { b.classList.add('on'); x.aperto = .12; }
+  const n = x.linha.notas[x.prox], folga = S && S.equip && S.equip.luvas ? 1.08 : 1;
+  if (!n || agora < n.t - KT_JANELA.cedo) return;
+  const d = agora - n.t, ad = Math.abs(d);
+  const res = ad <= KT_JANELA.perfeito * folga ? 'perfeito' : ad <= KT_JANELA.bom * folga ? 'bom' : ad <= KT_JANELA.ok * folga ? 'ok' : 'erro';
+  ktJulgar(n, res, res === 'perfeito' ? '' : d < 0 ? 'cedo' : 'tarde');
+}
+function ktJulgar(n, res, quando) {
+  const x = kata; n.res = res; x.prox++; x.conta[res]++;
+  x.combo = res === 'erro' || res === 'ok' ? 0 : x.combo + 1; x.melhorCombo = Math.max(x.melhorCombo, x.combo);
+  const j = document.getElementById('ktJuizo');
+  if (j) { j.innerHTML = `<b style="color:${KT_COR[res]}">${KT_TEXTO[res]}</b><span>${quando ? (quando === 'cedo' ? 'um pouco cedo' : 'um pouco tarde') : x.combo > 1 ? x.combo + ' seguidos' : 'no tempo'}</span>`; j.classList.remove('vai'); void j.offsetWidth; j.classList.add('vai'); }
+  if (res === 'erro') { x.falha = .4; tocarSom('erro'); }
+  else { x.efeito = {t:0, res, seg:n.seg, chao:true}; tocarSom(res === 'perfeito' ? 'kimeP' : 'kime'); try { if (navigator.vibrate) navigator.vibrate(res === 'perfeito' ? 28 : 14); } catch (e) {} }
+  const feitos = x.linha.notas.slice(0, x.prox), max = feitos.reduce((s, q) => s + q.peso, 0), pts = feitos.reduce((s, q) => s + q.peso * KT_PONTOS[q.res], 0);
+  const el = document.getElementById('ktNota'); if (el) el.textContent = Math.round(pts / max * 100) + '%';
+  const c = document.getElementById('ktCont'); if (c) c.textContent = x.prox + '/' + x.linha.notas.length;
+}
+function ktResultado() {
+  const x = kata, ns = x.linha.notas, max = ns.reduce((s, q) => s + q.peso, 0), pct = ns.reduce((s, q) => s + q.peso * KT_PONTOS[q.res || 'erro'], 0) / max;
+  const base = 5 + 5 * pct;
+  /* sete árbitros; as duas maiores e as duas menores notas são descartadas */
+  const arb = Array.from({length:7}, () => Math.round(clamp(base + (Math.random() - .5) * .4, 5, 10) * 10) / 10);
+  const ordem = arb.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]), fora = new Set([ordem[0][1], ordem[1][1], ordem[5][1], ordem[6][1]]);
+  const final = Math.round(arb.reduce((s, v, i) => s + (fora.has(i) ? 0 : v), 0) / 3 * 10) / 10;
+  const rec = ktRecordes(), antes = rec[x.k.id], novo = !x.assistir && (typeof antes !== 'number' || final > antes);
+  if (novo) { rec[x.k.id] = final; gravar('dojo-kata-recordes', JSON.stringify(rec)); }
+  x.resultado = {final, pct};
+  const m = document.createElement('div'); m.className = 'pause-layer kt-fim';
+  m.innerHTML = x.assistir
+    ? `<div class="pause-card" role="dialog" aria-modal="true"><h2>${x.k.nome}</h2><p>Agora é a sua vez de marcar o kime.</p><button class="pri" data-k="jogar">Executar kata</button><button data-k="menu">Escolher outro kata</button></div>`
+    : `<div class="pause-card" role="dialog" aria-modal="true"><h2>${x.k.nome}</h2><div class="kt-final">${final.toFixed(1)}</div>
+      <p class="peq">${final >= 9 ? 'Apresentação de alto nível!' : final >= 8 ? 'Muito boa apresentação.' : final >= 7 ? 'Bom kata. Afine o tempo do kime.' : 'Treine o ritmo: toque quando o anel fechar.'}${novo ? ' <b>Novo recorde!</b>' : ''}</p>
+      <div class="kt-juizes" aria-label="Notas dos árbitros">${arb.map((v, i) => `<span class="${fora.has(i) ? 'fora' : ''}">${v.toFixed(1)}</span>`).join('')}</div>
+      <div class="kt-conta">${Object.keys(KT_TEXTO).map(k => `<span><b style="color:${KT_COR[k]}">${x.conta[k]}</b><small>${KT_TEXTO[k].replace('!', '').toLowerCase()}</small></span>`).join('')}</div>
+      <p class="peq mut">Maior sequência: ${x.melhorCombo} · Precisão: ${Math.round(pct * 100)}%</p>
+      <button class="pri" data-k="jogar">Repetir kata</button><button data-k="menu">Escolher outro kata</button><button data-k="sair">Sair</button></div>`;
+  document.getElementById('ktTela').appendChild(m);
+  m.onclick = e => { const q = e.target.closest('[data-k]'); if (!q) return; const k = q.dataset.k; if (k === 'jogar') ktExecutar(false); else if (k === 'menu') ktMenu(); else sairKata(); };
+  tocarSom('ponto');
+}
+/* anel que se fecha sobre o botão: um por kime próximo */
+function ktAnel() {
+  const c = document.getElementById('ktAnel'); if (!c) return;
+  const x = kata, g = c.getContext('2d'), R0 = 76, R1 = 147;
+  g.clearRect(0, 0, 300, 300);
+  g.beginPath(); g.arc(150, 150, R0, 0, Math.PI * 2); g.lineWidth = 5; g.strokeStyle = '#ffffffb0'; g.stroke();
+  for (let i = x.prox; i < x.linha.notas.length; i++) {
+    const n = x.linha.notas[i], falta = n.t - x.relogio;
+    if (falta > KT_APROXIMA) break;
+    const r = R0 + (R1 - R0) * Math.max(-.08, falta / KT_APROXIMA), perto = Math.abs(falta) <= KT_JANELA.bom, alfa = clamp((KT_APROXIMA - falta) / .3, 0, 1) * (i === x.prox ? 1 : .45);
+    g.globalAlpha = alfa; g.beginPath(); g.arc(150, 150, r, 0, Math.PI * 2); g.lineWidth = perto ? 11 : 7; g.strokeStyle = perto ? '#ffd54a' : n.seg.kiai ? '#ff8a4a' : '#ffffff'; g.stroke(); g.globalAlpha = 1;
   }
-  kataAtualizarMovimento(x,dt);
-  if (x.f.acao) { x.f.acao.t += dt; if (x.f.acao.t >= x.f.acao.T) x.f.acao = null; }
-  const v = animar(x.anim, x.f, dt, {t:x.t,entrada:null,zanshin:false,fim:null});
-  const R = R3, {w,h} = ajustar(cv3), tema = temaAtual(), fov = 34 * Math.PI / 180;
-  const d = Math.max(590, Math.min(1500, 265 / (Math.tan(fov / 2) * (w / h || 1))));
-  R.leve = leve || modoToque();
-  R.desenhar({olho:[0,95 + d * .37,d * .94],alvo:[0,95,0],fov,ocultar:['frente'],fundo:cor(tema.fundo),clima:tema.clima,t:x.t,foco:[0,0],meia:300,blobs:[[v.x,v.z]],
-    figuras:M => desenharLutadores(M,[v],[estGraduacao(x.visual,x.faixa)],[x.anim],[x.f],x.t,dt),
-    rastros:M => desenharRastro(M,x.anim,cor('#e2b23c'))});
-  desenharKataMapa();
-  if (x.started && !x.complete && Math.floor(x.elapsed) !== Math.floor(x.elapsed - dt)) kataAtualizarUI();
+}
+function rodarKata(ts) {
+  if (tela !== 'kata' || !kata || !document.querySelector('.kt-palco')) return;
+  const x = kata, bruto = x.antes ? (ts - x.ts) / 1000 : 0, dt = clamp(bruto, 0, .05); x.ts = ts; x.antes = performance.now(); x.t += dt;
+  if (!x.lento) x.lento = {soma:0, n:0};
+  if (!x.pausa) ajustarQualidade(x.lento, bruto);
+  let q, nota = null;
+  if (x.fase === 'menu') {
+    const pose = {}; for (const k in KT_YOI) pose[k] = KT_YOI[k].slice();
+    const ar = Math.sin(x.t * 2.4) * .8; for (const k of ['q','n','h','e1','m1','e2','m2']) pose[k][1] += ar;
+    q = {pose, x:0, z:0, ang:ktRad(0) + Math.sin(x.t * .45) * .55, seg:null};
+  } else {
+    if (!x.pausa) x.relogio += dt;
+    q = ktQuadro(x.linha, x.relogio);
+    const ns = x.linha.notas;
+    if (x.assistir) { while (x.prox < ns.length && x.relogio >= ns[x.prox].t) { x.efeito = {t:0, res:'perfeito', seg:ns[x.prox].seg, chao:ns[x.prox].seg.kiai}; tocarSom('kime'); x.prox++; const c = document.getElementById('ktCont'); if (c) c.textContent = x.prox + '/' + ns.length; } }
+    else while (x.prox < ns.length && x.relogio > ns[x.prox].t + KT_JANELA.ok) ktJulgar(ns[x.prox], 'erro', 'tarde');
+    if (q.seg !== x.segAtual) {
+      x.segAtual = q.seg;
+      const t = document.getElementById('ktTec'), s = document.getElementById('ktTecSub');
+      if (t) { t.textContent = q.seg.nome || ''; s.textContent = q.seg.desc || ''; }
+      if (q.seg.prep) tocarSom('golpe');
+    }
+    if (q.seg.kiai && !q.seg.gritou && x.relogio >= q.seg.t0 + q.seg.lead) { q.seg.gritou = true; tocarSom('kiai'); const t = document.getElementById('ktTec'); if (t) t.textContent = 'KIAI!'; }
+    const bar = document.getElementById('ktBarra'); if (bar) bar.style.width = Math.min(100, x.relogio / x.linha.total * 100) + '%';
+    const dica = document.getElementById('ktDica'); if (dica) dica.classList.toggle('some', x.prox >= 3);
+    if (!x.pausa) {
+      if (x.efeito) { x.efeito.t += dt; if (x.efeito.t > .55) x.efeito = null; }
+      if (x.falha > 0) { x.falha -= dt; q.pose = misturar(q.pose, POSE.impacto, Math.sin(Math.PI * clamp(1 - x.falha / .4, 0, 1)) * .16); }
+      if (x.aperto > 0) { x.aperto -= dt; if (x.aperto <= 0) { const b = document.getElementById('ktKime'); if (b) b.classList.remove('on'); } }
+    }
+    ktAnel(); nota = ns[x.prox];
+    if (!x.resultado && x.relogio >= x.linha.total) ktResultado();
+  }
+  const R = R3, {w, h} = ajustar(cv3), tema = temaAtual(), asp = w / h, fov = 33 * Math.PI / 180, emPe = asp < .8, menu = x.fase === 'menu';
+  /* câmera acompanha o atleta; recua um pouco nos saltos e aproxima no kime */
+  const dist = (menu ? 530 : emPe ? 740 : asp < 1.35 ? 620 : 520) * (menu && emPe ? 1.2 : 1) - (x.efeito ? Math.sin(Math.PI * Math.min(1, x.efeito.t / .35)) * (x.efeito.res === 'perfeito' ? 22 : 10) : 0);
+  const az = menu ? 0 : .3 + Math.sin(x.t * .23) * .1;
+  const quer = [q.x, q.z];
+  if (!x.cam) x.cam = quer.slice();
+  const k = 1 - Math.exp(-dt * 3.4); x.cam[0] += (quer[0] - x.cam[0]) * k; x.cam[1] += (quer[1] - x.cam[1]) * k;
+  const [cx, cz] = x.cam, alvoY = menu ? 88 : emPe ? 52 : 84;
+  const vista = {pose:q.pose, x:q.x, z:q.z, ang:q.ang}, seg = q.seg, grito = !!(seg && seg.kiai && x.relogio >= seg.t0 + seg.lead - .06 && x.relogio < seg.t0 + seg.lead + .55);
+  let partes = null;
+  R.leve = leve;
+  R.desenhar({olho:[cx + Math.sin(az) * dist, alvoY + dist * .27, cz + Math.cos(az) * dist], alvo:[cx, alvoY, cz], fov, ocultar:['frente'], fundo:cor(tema.fundo), clima:tema.clima, t:x.t, foco:[q.x, q.z], meia:250, blobs:[[q.x, q.z]],
+    figuras:M => { partes = desenharAtleta(M, vista.pose, vista.x, vista.z, vista.ang, estGraduacao(x.visual, x.faixa), {t:x.t, kiai:grito}); },
+    rastros:M => {
+      if (menu || !partes) return;
+      const membro = s => s && s.hit ? (s.hit[0] === 'm' ? partes.maos : partes.pes)[s.hit[1] === '1' ? 0 : 1] : null;
+      const a = x.anim; a.rastro.forEach(r => r.v -= dt); a.rastro = a.rastro.filter(r => r.v > 0);
+      if (dt && !x.pausa && seg.hit && q.u > .6 && q.u < 1) a.rastro.push({p:membro(seg), v:.13, chute:seg.chute});
+      desenharRastro(M, a, cor('#ffd36b'));
+      const e = x.efeito;
+      if (e) { const c = cor(KT_COR[e.res]); efeitoImpacto(M, membro(e.seg), e.t / .4, c, e.res === 'perfeito' ? 1 : .65); if (e.chao && e.res === 'perfeito') ondaNoChao(M, q.x, q.z, e.t / .5, c); }
+    }});
   quadro = requestAnimationFrame(rodarKata);
 }
 
@@ -3133,14 +3446,14 @@ function telaLuta() {
   $app.querySelectorAll('[data-c]').forEach(b => {
     const k = b.dataset.c;
     const solta = () => { b.classList.remove('on'); if (k === 'alto' || k === 'baixo') entrada[k] = false; };
-    b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} b.classList.add('on'); apertar(k); });
+    b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) {} b.classList.add('on'); apertar(k); if (e.pointerType === 'touch') { try { if (navigator.vibrate) navigator.vibrate(7); } catch (x) {} } });
     ['pointerup','pointercancel','lostpointercapture'].forEach(ev => b.addEventListener(ev, solta));
   });
   const st = document.getElementById('stick'), pino = document.getElementById('pino'); let dedo = null;
   const mexe = e => {
     const r = st.getBoundingClientRect(), raio = r.width * .36;
     let x = (e.clientX - r.left - r.width / 2) / raio, y = (e.clientY - r.top - r.height / 2) / raio; const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; }
-    const curso = st.offsetWidth * .36; entrada.jx = x; entrada.jz = -y; pino.style.transform = `translate(${x * curso}px,${y * curso}px)`;
+    const curso = st.offsetWidth * .34; entrada.jx = x; entrada.jz = -y; pino.style.transform = `translate(${x * curso}px,${y * curso}px)`;
   };
   st.addEventListener('pointerdown', e => { e.preventDefault(); dedo = e.pointerId; try { st.setPointerCapture(dedo); } catch (x) {} mexe(e); });
   st.addEventListener('pointermove', e => { if (e.pointerId === dedo) mexe(e); });
@@ -3198,7 +3511,7 @@ function trocarCamera() {
 }
 function trocarCenario() { cenarioAtual = (cenarioAtual + 1) % CENARIOS.length; gravar('dojo-cenario-v4', cenarioAtual); render3d(); }
 function alternarSom() { somLigado = !somLigado; gravar('dojo-som', somLigado ? '1' : '0'); if (somLigado) tocarSom('clique'); }
-function trocarGraficos(v) { leve = v; gravar('dojo-graficos', leve ? 'leve' : 'alto'); }
+function trocarGraficos(v) { leve = v; gravar('dojo-graficos-v2', leve ? 'leve' : 'alto'); if (!v) reduzida = false; }
 async function alternarTelaCheia() {
   try {
     if (!document.fullscreenElement) {
@@ -3230,10 +3543,10 @@ document.addEventListener('fullscreenchange', () => {
 });
 function aplicarPrefControles() {
   const c = document.getElementById('ctrl'); if (!c) return;
-  /* ajusta pela menor dimensão útil, sem deixar joystick e botões saírem da tela */
-  const retrato = innerHeight > innerWidth;
-  const cabe = retrato ? clamp((innerWidth - 30) / 315, .78, 1.08) : clamp((innerHeight - 28) / 188, .78, 1.05);
-  c.style.setProperty('--escala', String(Math.min(cabe, clamp(prefControles.tamanho, .75, 1.3))));
+  /* o conjunto ocupa 390 × 250 na escala 1; reduz em telas estreitas ou baixas */
+  const base = clamp(Math.min(innerWidth, innerHeight) / 390, .8, innerWidth > innerHeight ? 1 : 1.12);
+  const cabe = Math.min((innerWidth - 4) / 390, (innerHeight - 96) / 268);
+  c.style.setProperty('--escala', String(Math.max(.62, Math.min(cabe, base * clamp(prefControles.tamanho, .75, 1.3)))));
   c.style.setProperty('--opacidade', String(clamp(prefControles.opacidade, .45, 1)));
   c.classList.toggle('canhoto', prefControles.canhoto);
 }
@@ -3258,10 +3571,9 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   if (tela === 'exame') { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) kimeExame(); } return; }
   if (tela === 'kata') {
-    if (e.code === 'Escape') { e.preventDefault(); ir(S ? 'carreira' : 'titulo'); return; }
-    if (e.repeat) return;
-    const a = ({Digit1:'base',Digit2:'defesa',Digit3:'soco',Digit4:'defesaAlta',Digit5:'chute',Digit6:'kime'})[e.code];
-    if (a) { e.preventDefault(); kataAcao(a); }
+    if (!kata) return;
+    if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); if (kata.fase === 'exec') { if (!kata.resultado) ktPausar(!kata.pausa); } else sairKata(); return; }
+    if (kata.fase === 'exec' && (e.code === 'Space' || e.code === 'Enter') && !kata.pausa && !kata.resultado && !kata.assistir) { e.preventDefault(); if (!e.repeat) ktApertar(); }
     return;
   }
   if (tela !== 'luta') return;
@@ -3279,7 +3591,7 @@ addEventListener('resize', () => {
   if (l) { l.classList.toggle('toque', modoToque()); l.classList.toggle('mouse', !modoToque()); aplicarPrefControles(); }
   if (tela === 'luta' || tela === 'replay') setTimeout(() => { if (tela === 'luta' || tela === 'replay') pintar(0); }, 80);
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden && tela === 'luta' && !luta.pausa) pausar(true); if (exame) exame.antes = 0; if (tela === 'replay') pararReplay(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && tela === 'luta' && !luta.pausa) pausar(true); if (exame) exame.antes = 0; if (document.hidden && tela === 'kata' && kata && kata.fase === 'exec' && !kata.pausa && !kata.resultado) ktPausar(true); if (tela === 'replay') pararReplay(); });
 
 function comandoHumano() {
   let sx = entrada.jx, sy = entrada.jz;
@@ -3320,12 +3632,21 @@ function gravarQuadro() {
   if (luta.evPend.some(e => e.tipo === 'yame' && ehPonto(m.aviso.titulo))) luta.marcas.push({i:luta.frames.length - 1, titulo:m.aviso.titulo.replace('!', ''), lado:m.aviso.lado, tempo:m.tempo});
   luta.evPend = []; luta.proxQuadro = luta.t + .049;
 }
-/* aparelho lento: troca sozinho para gráficos leves, uma única vez */
+/* aparelho lento: primeiro baixa a resolução; só se continuar lento, desliga sombras e contorno (vale só nesta sessão) */
+function ajustarQualidade(L, bruto) {
+  if (leve || bruto <= 0 || bruto >= .5) return;
+  L.soma += bruto; L.n++;
+  if (L.soma <= 3) return;
+  if (L.soma / L.n > .036) { if (!reduzida) reduzida = true; else leve = true; }
+  L.soma = L.n = 0;
+}
+/* nas lutas, avisa quando os gráficos leves entram */
 function medirDesempenho(bruto) {
   const L = luta.lento;
   if (luta.pausa || leve || L.avisou || bruto <= 0 || bruto >= .5 || luta.t < 1) return;
-  L.soma += bruto; L.n++;
-  if (L.soma > 3) { if (L.soma / L.n > .042) { trocarGraficos(true); luta.notas.push({lado:0, texto:'Gráficos leves ativados', v:2}); L.avisou = true; } L.soma = L.n = 0; }
+  const eraLeve = leve;
+  ajustarQualidade(L, bruto);
+  if (leve && !eraLeve) { luta.notas.push({lado:0, texto:'Gráficos leves ativados', v:2}); L.avisou = true; }
 }
 function rodar(ts) {
   if (tela !== 'luta') return;
@@ -3478,7 +3799,7 @@ function pintar(dt) {
   luta.poseArb = luta.poseArb && dt ? misturar(luta.poseArb, alvoArb, 1 - Math.exp(-dt * 13)) : (luta.poseArb || alvoArb);
   pintarPlacas(m);
   const tema = temaAtual();
-  R.leve = leve || modoToque();
+  R.leve = leve;
   R.desenhar({olho:c.olho, alvo:c.alvo, fov:c.fov, ocultar:c.ocultar, fundo:cor(tema.fundo), clima:tema.clima, t, festa:m.fase !== 'luta' && /IPPON|WAZA/.test(m.aviso.titulo) ? 1 : 0,
     foco:[(vistas[0].x + vistas[1].x) / 2, (vistas[0].z + vistas[1].z) / 2], meia:clamp(Math.hypot(a.x - b.x, a.z - b.z) / 2 + 230, 310, 520),
     blobs:[...vistas.map(v => [v.x, v.z]), [ax, az]],
@@ -3486,7 +3807,11 @@ function pintar(dt) {
       desenharLutadores(M, vistas, m.f.map((f, i) => estLutador(luta.looks[i], i)), luta.anims, m.f, t, dt);
       desenharArbitro(M, luta.poseArb, ax, az, aang, t);
     },
-    rastros:M => { desenharRastro(M, luta.anims[0], cor('#ff7a6a')); desenharRastro(M, luta.anims[1], cor('#6aa8ff')); }});
+    rastros:M => {
+      desenharRastro(M, luta.anims[0], cor('#ff7a6a')); desenharRastro(M, luta.anims[1], cor('#6aa8ff'));
+      const cl = luta.clarao;
+      if (cl) { const k = 1 - cl.v / .28; efeitoImpacto(M, cl.p, k, cor(cl.tipo === 'defesa' ? '#8cc4ff' : '#ffd36b'), cl.tipo === 'defesa' ? .6 : 1); if (cl.tipo === 'queda') ondaNoChao(M, cl.p[0], cl.p[2], k, cor('#ffd36b')); }
+    }});
   pintarTV(m);
   pintarFaixaDeAviso(m, cena);
   pintarPainel(w, h, d);
@@ -3723,7 +4048,7 @@ function palcoAtleta(f, anim, dt, t, direcao, alvo, meiaLargura, minimo) {
   const R = R3, {w, h} = ajustar(cv3), tema = temaAtual();
   const v = animar(anim, f, dt, {t, entrada:null, zanshin:false, fim:null});
   const d = Math.max(minimo, meiaLargura / (Math.tan(R.fov / 2) * w / h)), est = estGraduacao(S.visual, S.faixa);
-  R.leve = leve || modoToque();
+  R.leve = leve;
   R.desenhar({olho:[d * direcao[0], direcao[1], d * direcao[2]], alvo, ocultar:['frente'], fundo:cor(tema.fundo), clima:tema.clima, t, foco:[0, 0], meia:260, blobs:[[v.x, v.z]],
     figuras:M => desenharLutadores(M, [v], [est], [anim], [f], t, dt), rastros:M => desenharRastro(M, anim, cor('#e2b23c'))});
 }
@@ -3768,7 +4093,7 @@ function iniciarDemo() {
     const vistas = m.f.map((f, i) => animar(anims[i], f, dt, {t, o:m.f[1 - i], entrada:null, zanshin:m.fase === 'yame' && m.aviso.lado === i && ehPonto(m.aviso.titulo), fim:null}));
     atualizarPlacas({fase:'EXIBIÇÃO', a:{nome:nomeCurto(looks[0].nome), cod:looks[0].uf || looks[0].pais, pais:looks[0].pais, pts:a.pts}, b:{nome:nomeCurto(looks[1].nome), cod:looks[1].uf || looks[1].pais, pais:looks[1].pais, pts:b.pts}, tempo:'KUMITE'},
       {titulo:'DOJÔ KUMITE', sub:'CIRCUITO DE KUMITE', cor:tema.faixa});
-    R.leve = leve || modoToque();
+    R.leve = leve;
     R.desenhar({olho:[mx + Math.sin(giro) * d, 190, mz + Math.cos(giro) * d], alvo:[mx, 72, mz], ocultar:['frente'], fundo:cor(tema.fundo), clima:tema.clima, t, foco:[mx, mz], meia:330,
       festa:m.fase === 'yame' ? 1 : 0, blobs:vistas.map(v => [v.x, v.z]),
       figuras:M => desenharLutadores(M, vistas, looks.map(estLutador), anims, m.f, t, dt),

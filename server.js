@@ -1,6 +1,5 @@
-
-const http = require('http');
-const WebSocket = require('ws');
+const SERVER_URL = "wss://dojo-kumite-karate.onrender.com";
+const ws = new WebSocket(SERVER_URL);
 
 const PORT = process.env.PORT || 10000;
 const MAX_MESSAGE_BYTES = 32 * 1024;
